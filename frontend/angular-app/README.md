@@ -1,8 +1,8 @@
-# Frontend
+# Angular App
 
 **English** | [繁體中文](./README.zh-TW.md)
 
-Angular 21 enterprise-grade frontend for the restaurant ordering system. Modern architecture with standalone components, signal-based state management, and route-driven layouts.
+Angular 21 frontend for the restaurant ordering system, built with standalone components, signal-based state, and route-driven layouts.
 
 ---
 
@@ -18,15 +18,15 @@ npm start
 
 ## 🏗️ Architecture Highlights
 
-### Modern Angular Patterns
-- **Standalone Components** — No NgModules, cleaner component definitions
-- **Signal-Based State** — Reactive state management with Angular signals
-- **Route-Driven Layouts** — Layout shells composed through routing
-- **Type Safety** — Strict TypeScript with comprehensive type definitions
+### Angular Patterns
+- **Standalone Components** — No NgModules; each component declares its own imports
+- **Signal-Based State** — State lives in Angular signals
+- **Route-Driven Layouts** — Each group of routes renders inside a layout shell
+- **Type Safety** — Strict TypeScript and strict Angular template checks
 
-### Architectural Organization
-- **Feature-Based Structure** — Each domain has its own organized folder
-- **Separation of Concerns** — Clear boundaries between UI, state, and presentation
+### Code Organization
+- **Feature-Based Structure** — Each feature has its own folder
+- **Separation of Concerns** — Components render the UI, services hold state, and presenters format data
 - **Shared Utilities** — Pure functions and reusable logic
 - **Core Components** — Reusable UI building blocks
 
@@ -34,21 +34,22 @@ npm start
 
 ## 🛣️ Routing & Layout System
 
-The application uses nested routes with layout shells:
+Routes are nested inside layout shells:
 
 ### Route Structure
 ```text
 /                    → NormalLayoutComponent → HomeComponent
-/order               → OrderLayoutComponent → OrderComponent  
+/order               → OrderLayoutComponent → OrderComponent
+/order/checkout      → OrderLayoutComponent → CheckoutComponent (lazy-loaded)
 /login               → NormalLayoutComponent → LoginComponent
-/dashboard           → AdminLayoutComponent → DashboardShell
-/dashboard/*         → AdminLayoutComponent → Lazy-loaded features
+/dashboard           → AdminLayoutComponent → DashboardShell → redirects to /dashboard/tables
+/dashboard/*         → AdminLayoutComponent → DashboardShell → Lazy-loaded features
 ```
 
 ### Layout Shells
-- **NormalLayout** — Standard pages (home, login, public content)
-- **OrderLayout** — Customer ordering flow with specialized navigation
-- **AdminLayout** — Dashboard with sidebar navigation and admin features
+- **NormalLayout** — The home and login pages
+- **OrderLayout** — The guest ordering flow, with its own header and cart
+- **AdminLayout** — The staff dashboard, with sidebar navigation
 
 ---
 
@@ -57,48 +58,55 @@ The application uses nested routes with layout shells:
 ```text
 frontend/
 ├── docs/                                 # Frontend documentation
+│   ├── README.md                         # Documentation index
 │   ├── DEPENDENCIES.md                   # npm dependencies
-│   ├── I18N.md                           # Internationalization guide
 │   └── SETUP.md                          # Development setup
-├── public/                               # Static assets
-│   └── assets/
-│       └── i18n/                         # Translation files (en.json, zh.json)
-├── src/
-│   ├── app/
-│   │   ├── core/                         # Core infrastructure
-│   │   │   ├── admin-layout/             # Admin dashboard layout
-│   │   │   ├── normal-layout/            # Standard page layout
-│   │   │   ├── order-layout/             # Customer ordering layout
-│   │   │   ├── components/               # Reusable UI components
-│   │   │   ├── composables/              # Signal-based logic
-│   │   │   └── services/                 # Core services
-│   │   ├── features/                     # Feature modules
-│   │   │   ├── dashboard/                # Admin shell
-│   │   │   ├── home/                     # Landing page
-│   │   │   ├── login/                    # Authentication
-│   │   │   ├── order/                    # Customer ordering
-│   │   │   ├── table-management/         # Table management
-│   │   │   ├── order-management/         # Order management
-│   │   │   ├── menu-management/          # Menu management
-│   │   │   ├── category-management/      # Category management
-│   │   │   ├── store-info/               # Store configuration
-│   │   │   ├── message-board/            # Staff communications
-│   │   │   ├── business-reports/         # Analytics
-│   │   │   └── user-management/          # User management
-│   │   ├── shared/                       # Shared utilities
-│   │   ├── app.config.ts                 # App configuration
-│   │   ├── app.routes.ts                 # Route definitions
-│   │   └── app.ts                        # Root component
-│   ├── index.html                        # HTML entry point
-│   ├── main.ts                           # Bootstrap entry
-│   └── styles.css                        # Global styles & design tokens
-├── angular.json                          # Angular CLI config
-├── package.json                          # Dependencies
-└── README.md                             # This file
+└── angular-app/                          # Angular application
+    ├── docs/
+    │   ├── README.md                     # Documentation index
+    │   └── I18N.md                       # Internationalization guide
+    ├── public/                           # Static assets
+    │   └── assets/
+    │       └── i18n/                     # Translation files (en.json, zh.json)
+    ├── src/
+    │   ├── app/
+    │   │   ├── core/                     # Core infrastructure
+    │   │   │   ├── admin-layout/         # Admin dashboard layout
+    │   │   │   ├── normal-layout/        # Standard page layout
+    │   │   │   ├── order-layout/         # Customer ordering layout
+    │   │   │   ├── components/           # Modals, theme and language toggles
+    │   │   │   ├── composables/          # useTheme
+    │   │   │   ├── config/               # API base URL
+    │   │   │   ├── guards/               # Route guards
+    │   │   │   └── services/             # API, auth, Socket.IO, theme, language
+    │   │   ├── features/                 # Feature modules
+    │   │   │   ├── dashboard/            # Dashboard shell and navigation
+    │   │   │   ├── home/                 # Landing page
+    │   │   │   ├── login/                # Login page
+    │   │   │   ├── order/                # Customer ordering
+    │   │   │   ├── table-management/     # Table management
+    │   │   │   ├── order-management/     # Order management
+    │   │   │   ├── menu-management/      # Menu management
+    │   │   │   ├── category-management/  # Category management
+    │   │   │   ├── store-info/           # Store information
+    │   │   │   ├── message-board/        # Staff message board
+    │   │   │   ├── business-reports/     # Sales reports
+    │   │   │   └── user-management/      # User management
+    │   │   ├── shared/                   # Shared components, types, and utilities
+    │   │   ├── app.config.ts             # App configuration
+    │   │   ├── app.routes.ts             # Route definitions
+    │   │   └── app.ts                    # Root component
+    │   ├── environments/                 # Environment settings
+    │   ├── index.html                    # HTML entry point
+    │   ├── main.ts                       # App entry point
+    │   └── styles.css                    # Global styles & design tokens
+    ├── angular.json                      # Angular CLI config
+    ├── package.json                      # Dependencies
+    └── README.md                         # This file
 ```
 
-### Feature Pattern
-Each feature follows a consistent organization:
+### Feature Layout
+Most features share this layout:
 
 ```text
 feature-name/
@@ -107,8 +115,7 @@ feature-name/
 ├── feature-name.component.scss           # Component styles
 ├── feature-name.service.ts               # State management
 ├── feature-name.presenter.ts             # Data formatting
-├── feature-name.types.ts                 # Type definitions
-└── feature-name.mock.ts                  # Mock data
+└── feature-name.types.ts                 # Type definitions
 ```
 
 ---
@@ -116,22 +123,22 @@ feature-name/
 ## 🎨 Design System & Theming
 
 ### Semantic Color System
-Sophisticated color system with CSS variables defined in `src/styles.css`:
+Semantic color tokens, defined as CSS variables in `src/styles.css`:
 
 - **Surface Tokens** — Background colors for different elevation levels
-- **Text Tokens** — Hierarchical text colors for readability
+- **Text Tokens** — Text colors for each level of emphasis
 - **Interactive Tokens** — Brand colors, accents, and interactive states
 - **Status Tokens** — Semantic colors for success, warning, error, and info
 
 ### Theme Implementation
-- **Light/Dark Themes** — Complete theme parity with semantic tokens
-- **Theme Switching** — Instant theme switching with smooth transitions
-- **Persistent Preferences** — User theme choice saved in localStorage
-- **CSS Variables** — Theme values driven by CSS custom properties
+- **Light/Dark Themes** — Every semantic token has a light and a dark value
+- **Theme Switching** — Uses the View Transitions API when the browser supports it
+- **Saved Preference** — The chosen theme is saved in localStorage; first-time visitors get the theme that matches their system setting
+- **CSS Variables** — Theme values are CSS custom properties
 
 ### Styling Architecture
 - **Tailwind CSS v4** — Utility-first styling with custom design tokens
-- **Component Styles** — Scoped SCSS for component-specific styling
+- **Component Styles** — Component-scoped SCSS
 - **Global Styles** — Design tokens and base styles in `styles.css`
 - **Responsive Design** — Mobile-first responsive breakpoints
 
@@ -140,10 +147,10 @@ Sophisticated color system with CSS variables defined in `src/styles.css`:
 ## 🌍 Internationalization (i18n)
 
 ### Translation System
-- **@ngx-translate/core** — JSON-based translation system
-- **Structural Keys** — Semantic translation key organization
-- **Language Persistence** — User language preference saved locally
-- **Fallback Support** — Graceful fallback to default language
+- **@ngx-translate/core** — Translations stored as JSON
+- **Structural Keys** — Keys describe where text is used, not what it says
+- **Saved Language** — The chosen language is saved in localStorage
+- **Fallback Language** — Missing translations fall back to Chinese
 
 ### Translation Resources
 ```text
@@ -153,10 +160,10 @@ public/assets/i18n/
 ```
 
 ### Key Organization
-Translation keys follow structural patterns:
-- `layout.*` — Cross-cutting UI structure
+Translation keys are grouped by layer:
+- `layout.*` — Shared layout structure
 - `common.*` — Shared actions and messages
-- `features.*` — Domain-specific functionality
+- `features.*` — Text for each feature
 - `language.*` — Language toggle labels
 
 ### Implementation Examples
@@ -165,7 +172,7 @@ Translation keys follow structural patterns:
 {{ 'layout.header.title' | translate }}
 
 // Programmatic usage
-this.translate.instant('features.order.item.add')
+this.translate.instant('features.order.addToCart')
 ```
 
 ---
@@ -176,7 +183,7 @@ this.translate.instant('features.order.item.add')
 # Install dependencies
 npm install
 
-# Start development server
+# Start the development server
 npm start
 
 # Build for production
@@ -184,9 +191,6 @@ npm run build
 
 # Run tests
 npm test
-
-# Lint code
-npm run lint
 ```
 
 ---
@@ -194,10 +198,10 @@ npm run lint
 ## 📊 State Management
 
 ### Signal-Based Architecture
-- **Component State** — Local component state with signals
+- **Component State** — Component-local state lives in signals
 - **Service State** — Shared state managed in services
-- **Derived State** — Computed values with `computed()` signals
-- **Effects** — Side effects with `effect()` signals
+- **Derived State** — Values derived with `computed()`
+- **Effects** — Side effects run in `effect()`
 
 ### Data Flow Patterns
 1. **Component → Service** — User actions trigger service methods
@@ -210,48 +214,45 @@ npm run lint
 ## 🔌 API Integration
 
 ### HTTP Communication
-- **Angular HTTP Client** — Standard HTTP operations
-- **Typed Responses** — Strongly typed API responses
-- **Error Handling** — Centralized error handling and user feedback
-- **Request Interceptors** — Authentication and logging
+- **HttpClient** — All REST calls go through Angular's `HttpClient`
+- **Typed Responses** — API responses are typed
+- **Error Handling** — `ApiService` unwraps responses, applies a timeout, and normalizes errors in one place
+- **Auth Interceptor** — Attaches the access token, and on a 401 refreshes it and retries once
 
 ### Real-time Updates
 - **WebSocket Integration** — Real-time order and status updates
-- **Event Handling** — Reactive event processing
-- **Connection Management** — Automatic reconnection and error recovery
+- **Event Handling** — `EventsWsService` turns Socket.IO events into RxJS streams that feature services subscribe to
+- **Connection Management** — Tracks the connection in a signal; Socket.IO reconnects automatically
 
 ---
 
-## 🎯 Performance Optimization
+## 🎯 Performance
 
-### Bundle Optimization
-- **Lazy Loading** — Route-based code splitting
-- **Tree Shaking** — Elimination of unused code
-- **Asset Optimization** — Image and resource optimization
-- **Build Optimization** — Production build optimizations
+### Bundle Size
+- **Lazy Loading** — Checkout and every dashboard page load on demand through the router
+- **Production Builds** — Angular CLI production builds with tree shaking and minification
 
 ### Runtime Performance
-- **Signal Efficiency** — Fine-grained reactivity updates
-- **OnPush Strategy** — Optimized change detection
-- **Virtual Scrolling** — Efficient list rendering
-- **Image Loading** — Progressive and lazy image loading
+- **Fine-Grained Updates** — Signals update only what changed
+- **OnPush Strategy** — Components use OnPush change detection
+- **Image Loading** — Lazy-loaded images
 
 ---
 
 ## 📚 Related Documentation
 
-### Frontend documentation
-- [**Setup (repo `frontend/docs`)**](../docs/SETUP.md) — `cd angular-app`, npm, ports
-- [**Dependencies (repo `frontend/docs`)**](../docs/DEPENDENCIES.md) — npm packages and usage
-- [**i18n (Angular)**](./docs/I18N.md) — ngx-translate implementation
+### Frontend Documentation
+- [**Frontend Setup**](../docs/SETUP.md) — Local development, commands, and troubleshooting
+- [**Frontend Dependencies**](../docs/DEPENDENCIES.md) — What each npm package is for
+- [**i18n Setup Guide**](./docs/I18N.md) — How ngx-translate is set up
 
-### System documentation (repository root)
-- [**Architecture overview**](../../docs/README.md) — System-level architecture
-- [**Color system**](../../docs/color-system.md) — Design tokens and theming
-- [**i18n conventions**](../../docs/architecture/i18n-naming.md) — Translation standards
-- [**Page function description**](../../docs/page-function-description/page-function-description.md) — Page functionality overview
+### System Documentation (repository root)
+- [**System Documentation**](../../docs/README.md) — Documentation shared by the frontend and backend
+- [**Color System**](../../docs/color-system.md) — Design tokens and theming
+- [**i18n Naming Conventions**](../../docs/architecture/i18n-naming.md) — How translation keys are named
+- [**Feature Guide**](../../docs/page-function-description/page-function-description.md) — What each page does
 
-### Backend documentation (repository `backend/docs`)
-- [**Node API README**](../../backend/node-api/README.md) — NestJS service overview
-- [**API documentation**](../../backend/docs/API.md) — REST API reference
-- [**WebSocket events**](../../backend/docs/WEBSOCKET.md) — Real-time events
+### Backend Documentation
+- [**Node API**](../../backend/node-api/README.md) — NestJS service overview
+- [**API Reference**](../../backend/docs/API.md) — Every endpoint and its rules
+- [**WebSocket Events**](../../backend/docs/WEBSOCKET.md) — Real-time events

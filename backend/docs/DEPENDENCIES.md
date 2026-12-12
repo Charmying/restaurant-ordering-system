@@ -1,8 +1,8 @@
-# Dependency Architecture
+# Backend Dependencies
 
 **English** | [繁體中文](./DEPENDENCIES.zh-TW.md)
 
-This document explains why dependencies exist and the constraints for introducing new ones. They are declared in **`backend/node-api/package.json`** for the NestJS service. Additional backends (for example `java-api/`) would maintain their own manifests.
+This document explains why each dependency is here and the rules for adding new ones. The NestJS service declares them in **`backend/node-api/package.json`**; other backends, such as `java-api/`, would keep their own manifests.
 
 ---
 
@@ -10,13 +10,13 @@ This document explains why dependencies exist and the constraints for introducin
 
 ### Platform
 - `@nestjs/common`, `@nestjs/core`, `@nestjs/platform-express`
-    - framework runtime, DI, controller/guard/filter/interceptor primitives
+    - framework runtime, DI, and the controller/guard/filter/interceptor building blocks
 
 ### Configuration
 - `@nestjs/config`
     - typed configuration access in services
 - `joi`
-    - startup-time environment contract validation
+    - environment variable validation at startup
 
 ### Data Layer
 - `@nestjs/mongoose`, `mongoose`
@@ -28,7 +28,7 @@ This document explains why dependencies exist and the constraints for introducin
 
 ### Realtime
 - `@nestjs/websockets`, `@nestjs/platform-socket.io`, `socket.io`
-    - server-side event broadcasting namespace
+    - broadcasts server events on the `/events` namespace
 
 ### API Documentation
 - `@nestjs/swagger`
@@ -44,11 +44,11 @@ This document explains why dependencies exist and the constraints for introducin
 
 ### Utilities
 - `qrcode`
-    - QR image generation for table activation flow
+    - QR code images for opening a table
 - `uuid`
-    - session token generation
+    - table session tokens
 - `reflect-metadata`, `rxjs`
-    - NestJS runtime ecosystem requirements
+    - required by the NestJS runtime
 
 ---
 
@@ -71,14 +71,14 @@ This document explains why dependencies exist and the constraints for introducin
 
 ---
 
-## Dependency Governance Rules
+## Rules for Adding Dependencies
 
 1. Add dependencies only for clear capability gaps, not convenience.
-2. Prefer mature and widely maintained libraries.
-3. Minimize overlap (do not add parallel libraries for same concern).
-4. Keep runtime dependency surface small to reduce security and upgrade risk.
+2. Prefer mature, actively maintained libraries.
+3. Avoid overlap: don't add a second library for the same job.
+4. Keep runtime dependencies few to limit security and upgrade risk.
 5. For each new dependency, document:
-    - why built-in code is insufficient
+    - why existing code isn't enough
     - where it is used
     - expected long-term maintenance burden
 
@@ -86,7 +86,7 @@ This document explains why dependencies exist and the constraints for introducin
 
 ## Upgrade Strategy
 
-1. Update dependencies in focused PRs.
+1. Upgrade dependencies in small, focused PRs.
 2. Run:
     - lint
     - unit tests
@@ -94,5 +94,5 @@ This document explains why dependencies exist and the constraints for introducin
 3. Re-verify:
     - auth flows
     - seed flow
-    - websocket event emission
+    - WebSocket events
 4. Update docs if behavior or configuration changed.

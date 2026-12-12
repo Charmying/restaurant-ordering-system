@@ -4,86 +4,86 @@
 
 ## 範圍
 
-本目錄描述的是現行的 **`node-api/`** 服務（NestJS、MongoDB、Socket.IO 等實作）。它是**該程式碼庫**的工程與維運權威說明，**不是**未來所有後端語言／框架的「與實作無關的共用規格書」。
+本目錄說明現行的 **`node-api/`** 服務（NestJS、MongoDB、Socket.IO），是**這份程式碼**的工程參考，**不是**適用於未來所有後端的通用規格。
 
-若新增 **`java-api/`**、**`python-api/`** 等：請在該目錄下建立 **`docs/`**（或同等結構）撰寫該技術棧的設定、架構與依賴，並從 **[`../README.zh-TW.md`](../README.zh-TW.md)**（必要時亦於本檔）加上連結。若多個服務須遵守**同一套 HTTP 或即時事件契約**，請將**契約本身**放在 repo 根目錄的 **`docs/`**（例如 OpenAPI、事件字典），各 `*/docs` 則保留為**該執行環境的實作說明**。
+新增 **`java-api/`**、**`python-api/`** 等服務時，請在該目錄建立 **`docs/`**（或同等結構），說明該技術堆疊的設定、結構與依賴，並從 **[`../README.zh-TW.md`](../README.zh-TW.md)** 加上連結，必要時也可從本檔連結。若多個服務必須遵守**同一套 HTTP 或即時事件規格**，請把**規格本身**放在 repo 根目錄的 **`docs/`**（例如 OpenAPI 檔或事件清單），各 `*/docs` 則只說明**該服務的實作**。
 
 ---
 
 ## 📚 文件索引
 
 ### 🚀 入門指南
-- [**設定指南**](./SETUP.zh-TW.md) — 本地開發環境、環境變數與疑難排解
-- [**依賴套件**](./DEPENDENCIES.zh-TW.md) — 執行時與開發依賴套件的理由與使用方式
+- [**後端設定**](./SETUP.zh-TW.md) — 本機開發環境、環境變數與疑難排解
+- [**後端依賴套件**](./DEPENDENCIES.zh-TW.md) — 各執行階段與開發依賴的用途
 
 ### 🏗️ 架構與設計
-- [**架構概覽**](./ARCHITECTURE.zh-TW.md) — 系統設計、模組界線與架構模式
-- [**資料庫設計**](./DATABASE.zh-TW.md) — 架構設計、資料生命週期流程與優化策略
+- [**系統架構**](./ARCHITECTURE.zh-TW.md) — 系統設計、模組界線與架構模式
+- [**資料庫設計**](./DATABASE.zh-TW.md) — Schema、索引與狀態生命週期
 
 ### 🔌 API 與整合
-- [**API 文件**](./API.zh-TW.md) — REST API 慣例、端點矩陣與回應格式
-- [**認證**](./AUTH.zh-TW.md) — 認證流程、授權模型與角色權限控制
-- [**WebSocket 事件**](./WEBSOCKET.zh-TW.md) — 即時事件契約與 Socket.IO 實作
+- [**API 參考**](./API.zh-TW.md) — 回應格式、存取權限與所有端點
+- [**認證與授權**](./AUTH.zh-TW.md) — 登入與 token 流程，以及角色權限控管
+- [**WebSocket 事件**](./WEBSOCKET.zh-TW.md) — 即時事件與 payload 格式
 
 ### 🌱 資料管理
-- [**資料庫種子**](./SEED.zh-TW.md) — 啟動種子行為、手動種子執行與測試資料管理
+- [**資料庫初始資料**](./SEED.zh-TW.md) — 啟動時寫入的初始資料，以及如何手動執行
 
 ### 🚀 維運與部署
-- [**維運指南**](./OPERATIONS.zh-TW.md) — 生產環境手冊、事件處理與監控
+- [**維運手冊**](./OPERATIONS.zh-TW.md) — 部署、事故處理與監控
 
 ---
 
 ## 🔍 依角色快速導覽
 
 ### 後端開發者
-1. [設定指南](./SETUP.zh-TW.md) — 啟動你的開發環境
-2. [架構概覽](./ARCHITECTURE.zh-TW.md) — 理解系統設計
-3. [API 文件](./API.zh-TW.md) — 學習 API 模式與慣例
-4. [資料庫設計](./DATABASE.zh-TW.md) — 理解資料模型與關聯
+1. [後端設定](./SETUP.zh-TW.md) — 建立開發環境
+2. [系統架構](./ARCHITECTURE.zh-TW.md) — 了解系統設計
+3. [API 參考](./API.zh-TW.md) — 了解 API 的慣例
+4. [資料庫設計](./DATABASE.zh-TW.md) — 了解資料模型與關聯
 
 ### 前端開發者
-1. [API 文件](./API.zh-TW.md) — 理解可用端點與資料格式
-2. [認證](./AUTH.zh-TW.md) — 學習認證流程與 token 處理
+1. [API 參考](./API.zh-TW.md) — 了解可用的端點與資料格式
+2. [認證與授權](./AUTH.zh-TW.md) — 了解認證流程與 token 處理方式
 3. [WebSocket 事件](./WEBSOCKET.zh-TW.md) — 實作即時功能
-4. [架構概覽](./ARCHITECTURE.zh-TW.md) — 理解後端模式
+4. [系統架構](./ARCHITECTURE.zh-TW.md) — 了解後端的設計模式
 
 ### DevOps 工程師
-1. [維運指南](./OPERATIONS.zh-TW.md) — 部署與生產程序
-2. [設定指南](./SETUP.zh-TW.md) — 環境配置與需求
-3. [依賴套件](./DEPENDENCIES.zh-TW.md) — 套件需求與版本
-4. [資料庫設計](./DATABASE.zh-TW.md) — 資料庫設定與優化
+1. [維運手冊](./OPERATIONS.zh-TW.md) — 部署與生產環境作業流程
+2. [後端設定](./SETUP.zh-TW.md) — 環境設定與需求
+3. [後端依賴套件](./DEPENDENCIES.zh-TW.md) — 套件需求與版本
+4. [資料庫設計](./DATABASE.zh-TW.md) — 集合與索引
 
 ### QA 工程師
-1. [API 文件](./API.zh-TW.md) — API 契約測試參考
-2. [認證](./AUTH.zh-TW.md) — 安全測試情境
-3. [資料庫種子](./SEED.zh-TW.md) — 測試資料設定程序
-4. [設定指南](./SETUP.zh-TW.md) — 測試環境配置
+1. [API 參考](./API.zh-TW.md) — 測試時對照的端點與規則
+2. [認證與授權](./AUTH.zh-TW.md) — 需要驗證的角色與存取規則
+3. [資料庫初始資料](./SEED.zh-TW.md) — 預設帳號與初始資料
+4. [後端設定](./SETUP.zh-TW.md) — 執行測試的指令
 
 ---
 
-## 📖 文件哲學
+## 📖 文件原則
 
-- **活文件** — 文件隨程式碼演進
-- **實用範例** — 程式碼片段與真實使用模式
-- **交叉參照** — 互連文件與清晰導覽
-- **版本對齊** — 文件與程式碼版本一致
+- **與程式碼同步** — 程式碼更新時，文件一起更新
+- **實用範例** — 程式碼片段與實際用法
+- **彼此連結** — 相關文件互相連結
+- **版本一致** — 文件中的版本與程式碼一致
 
 ---
 
 ## 🔗 相關文件
 
 ### 系統層級文件
-- [系統架構](../../docs/README.zh-TW.md) — 高階系統設計與原則
+- [系統文件](../../docs/README.zh-TW.md) — 跨前後端的系統文件
 - [色彩系統](../../docs/color-system.zh-TW.md) — 設計 token 與 UI 指南
-- [i18n 慣例](../../docs/architecture/i18n-naming.zh-TW.md) — 翻譯標準
+- [i18n 命名慣例](../../docs/architecture/i18n-naming.zh-TW.md) — 翻譯鍵的命名方式
 
 ### 前端文件
-- [前端架構](../../frontend/README.zh-TW.md) — Angular 客戶端架構
+- [前端總覽](../../frontend/README.zh-TW.md) — 前端應用索引
 - [前端設定](../../frontend/docs/SETUP.zh-TW.md) — 前端開發設定
-- [前端依賴套件](../../frontend/docs/DEPENDENCIES.zh-TW.md) — 前端套件文件
+- [前端依賴套件](../../frontend/docs/DEPENDENCIES.zh-TW.md) — 各前端套件的用途
 
 ### 外部參考
 - [NestJS 文件](https://docs.nestjs.com/) — 框架參考與模式
-- [MongoDB 文件](https://docs.mongodb.com/) — 資料庫參考與優化
+- [MongoDB 文件](https://www.mongodb.com/docs/) — 資料庫參考與優化
 - [Socket.IO 文件](https://socket.io/docs/) — 即時通訊參考
-- [JWT 手冊](https://jwt.io/) — JSON Web Token 實作指南
+- [JWT.io](https://jwt.io/) — JSON Web Token 介紹與除錯工具

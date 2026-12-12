@@ -1,13 +1,13 @@
-# API Contract Guide
+# API Reference
 
 **English** | [繁體中文](./API.zh-TW.md)
 
-All routes are prefixed with `/api`. The authoritative endpoint contract is generated at runtime:
+All routes start with `/api`. Swagger generates the complete, always-current endpoint reference at runtime:
 
 - Swagger UI: `/api/docs`
 - OpenAPI JSON: `/api/docs-json`
 
-This file documents behavior rules and integration-critical notes that are easy to miss in raw endpoint lists.
+This page covers the behavior rules and integration details that are easy to miss in a raw endpoint list.
 
 ---
 
@@ -49,46 +49,47 @@ All errors are normalized by `AllExceptionsFilter`:
 
 ---
 
-## Endpoint Matrix
+## Endpoints
 
 ### Health
 | Method | Path | Access | Notes |
 |---|---|---|---|
-| GET | `/api/health` | Public | Returns status, server timestamp, uptime |
+| GET | `/api/health` | Public | Returns the status, server time, and uptime |
 
 ### Auth
 | Method | Path | Access | Notes |
 |---|---|---|---|
-| POST | `/api/auth/login` | Public | Username/password login |
-| POST | `/api/auth/refresh` | Public | Rotates and returns new access + refresh tokens |
-| POST | `/api/auth/logout` | Auth | Clears persisted refresh token |
-| GET | `/api/auth/verify` | Auth | Returns current JWT payload |
+| POST | `/api/auth/login` | Public | Logs in with a username and password |
+| POST | `/api/auth/refresh` | Public | Rotates both tokens and returns the new pair |
+| POST | `/api/auth/logout` | Auth | Clears the stored refresh token |
+| GET | `/api/auth/verify` | Auth | Returns the current JWT payload |
 
 ### Users
 | Method | Path | Access | Notes |
 |---|---|---|---|
-| GET | `/api/users` | Auth | Superadmin sees all, manager sees employees, employee forbidden |
-| POST | `/api/users` | Manager+ | Manager cannot create equal/higher role |
-| PUT | `/api/users/:id/password` | Auth | Own password or manager+ with role constraints |
-| DELETE | `/api/users/:id` | Manager+ | Cannot delete equal/higher role |
+| GET | `/api/users` | Auth | Superadmin sees everyone, manager sees employees, employee gets 403 |
+| POST | `/api/users` | Manager+ | Managers can't create users at or above their own role |
+| PUT | `/api/users/:id/password` | Auth | Your own, or anyone's for Manager+; the target's current password is always required |
+| DELETE | `/api/users/:id` | Manager+ | Can't delete users at or above your own role |
 
 ### Menu
 | Method | Path | Access | Notes |
 |---|---|---|---|
 | GET | `/api/menu` | Public | Only `available: true`, sorted by `categoryOrder`, then `createdAt desc` |
-| GET | `/api/menu/:id` | Public | Not found -> 404 |
-| GET | `/api/menu/admin/all` | Manager+ | Includes unavailable items |
-| POST | `/api/menu` | Manager+ | Creates menu item |
+| GET | `/api/menu/:id` | Public | Returns 404 if not found |
+| GET | `/api/menu/admin/all` | Manager+ | Includes items that aren't available |
+| POST | `/api/menu` | Manager+ | Creates a menu item |
 | PUT | `/api/menu/:id` | Manager+ | Partial update |
-| DELETE | `/api/menu/:id` | Manager+ | Deletes menu item |
+| DELETE | `/api/menu/:id` | Manager+ | Deletes a menu item |
+| POST | `/api/menu/admin/migrate-to-localized` | Superadmin | One-time migration of menu item text to the bilingual format |
 
 ### Orders
 | Method | Path | Access | Notes |
 |---|---|---|---|
-| POST | `/api/orders` | Public | Requires occupied table and matching QR token |
-| GET | `/api/orders/pending` | Auth | Sorted by oldest first |
-| GET | `/api/orders/served` | Auth | Sorted by oldest first |
-| GET | `/api/orders/reports` | Manager+ | Completed orders + aggregated summary |
+| POST | `/api/orders` | Public | Table must be occupied, and the QR token must match |
+| GET | `/api/orders/pending` | Auth | Oldest first |
+| GET | `/api/orders/served` | Auth | Oldest first |
+| GET | `/api/orders/reports` | Manager+ | Completed orders and summary totals |
 | GET | `/api/orders` | Auth | All orders, newest first |
 | PUT | `/api/orders/:id/serve` | Auth | Allowed only from `pending` |
 | PUT | `/api/orders/:id/complete` | Auth | Allowed only from `served`; sets `completedAt` |
@@ -99,33 +100,33 @@ All errors are normalized by `AllExceptionsFilter`:
 | Method | Path | Access | Notes |
 |---|---|---|---|
 | GET | `/api/tables` | Auth | Sorted by table number |
-| POST | `/api/tables/:tableNumber/activate` | Auth | Requires `available`; generates UUID token + QR data URL |
-| POST | `/api/tables/:tableNumber/checkout` | Auth | Requires `occupied`; totals served orders |
-| GET | `/api/tables/:tableNumber/orders` | Public | Current session active orders (`pending`, `served`) |
-| POST | `/api/tables/:tableNumber/complete-checkout` | Auth | Requires `checkout`; marks served orders completed and resets table |
-| POST | `/api/tables/:tableNumber/force-reset` | Auth | Resets table regardless of status |
+| POST | `/api/tables/:tableNumber/activate` | Auth | Table must be `available`; generates a UUID token and a QR code data URL |
+| POST | `/api/tables/:tableNumber/checkout` | Auth | Table must be `occupied`; totals the served orders |
+| GET | `/api/tables/:tableNumber/orders` | Public | Active orders for the current session (`pending`, `served`) |
+| POST | `/api/tables/:tableNumber/complete-checkout` | Auth | Table must be in `checkout`; marks served orders as completed and resets the table |
+| POST | `/api/tables/:tableNumber/force-reset` | Auth | Resets the table regardless of status |
 
 ### Categories
 | Method | Path | Access | Notes |
 |---|---|---|---|
-| GET | `/api/categories/order` | Public | Returns merged category order (saved + derived) |
-| PUT | `/api/categories/order` | Manager+ | Updates canonical order and syncs `menu.categoryOrder` |
+| GET | `/api/categories/order` | Public | Returns the merged category order (saved order plus categories found in the menu) |
+| PUT | `/api/categories/order` | Manager+ | Saves the category order and syncs `menu.categoryOrder` |
 
 ### Messages
 | Method | Path | Access | Notes |
 |---|---|---|---|
-| GET | `/api/messages` | Auth | Sorted pinned first, then newest |
-| POST | `/api/messages` | Auth | Creates message as current user |
-| PUT | `/api/messages/:id` | Auth | Only author can edit |
-| PUT | `/api/messages/:id/pin` | Manager+ | Pin message |
-| PUT | `/api/messages/:id/unpin` | Manager+ | Unpin message |
-| DELETE | `/api/messages/:id` | Auth | Manager+ can delete any; others only own |
+| GET | `/api/messages` | Auth | Pinned first, then newest first |
+| POST | `/api/messages` | Auth | Creates a message as the current user |
+| PUT | `/api/messages/:id` | Auth | Only the author can edit |
+| PUT | `/api/messages/:id/pin` | Manager+ | Pins a message |
+| PUT | `/api/messages/:id/unpin` | Manager+ | Unpins a message |
+| DELETE | `/api/messages/:id` | Auth | Manager+ can delete any message; others can delete only their own |
 | DELETE | `/api/messages/all` | Superadmin | Deletes all messages |
 
 ### Service Calls
 | Method | Path | Access | Notes |
 |---|---|---|---|
-| POST | `/api/service-calls` | Public | Upsert behavior for pending call per table |
+| POST | `/api/service-calls` | Public | Upserts the table's pending call (one per table) |
 | GET | `/api/service-calls/pending` | Employee+ | Oldest first |
 | PUT | `/api/service-calls/:id/handle` | Employee+ | Sets `handledAt` |
 
@@ -133,23 +134,23 @@ All errors are normalized by `AllExceptionsFilter`:
 | Method | Path | Access | Notes |
 |---|---|---|---|
 | GET | `/api/store-info` | Public | Sorted by `order` |
-| POST | `/api/store-info` | Manager+ | Creates entry |
-| PUT | `/api/store-info/:id` | Manager+ | Store-name entry allows value-only update |
+| POST | `/api/store-info` | Manager+ | Creates an entry |
+| PUT | `/api/store-info/:id` | Manager+ | Updates `label` and `value` only |
 | DELETE | `/api/store-info/:id` | Superadmin | Non-deletable entries return 403 |
 
 ---
 
-## Input Validation Notes
+## Input Validation
 
-- DTO validation uses class-validator with global `ValidationPipe`.
+- DTO validation uses class-validator with the global `ValidationPipe`.
 - Unknown fields are rejected (`forbidNonWhitelisted: true`).
-- Query params are transformed (`enableImplicitConversion: true`).
+- Query parameters are converted to their declared types (`enableImplicitConversion: true`).
 
 ---
 
 ## Integration Recommendations
 
-1. Consume Swagger/OpenAPI for typed client generation.
-2. Treat envelope (`success`, `data`, `error`) as stable wire contract.
-3. Handle 401/403/409/422 explicitly in frontend/API gateway code.
-4. For long-lived sessions, implement refresh token rotation support.
+1. Generate a typed client from the OpenAPI spec.
+2. Treat the envelope (`success`, `data`, `error`) as a stable contract.
+3. Handle 401/403/409/422 explicitly in frontend or API gateway code.
+4. For long sessions, support refresh token rotation.

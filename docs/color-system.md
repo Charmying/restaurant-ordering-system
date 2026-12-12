@@ -2,14 +2,14 @@
 
 **English** | [繁體中文](./color-system.zh-TW.md)
 
-A semantic color system designed for light and dark themes. Tokens are defined as CSS variables in `frontend/src/styles.css` and applied via the `data-theme` attribute on `<html>`.
+A semantic color system designed for light and dark themes. Tokens are defined as CSS variables in `frontend/angular-app/src/styles.css` and applied via the `data-theme` attribute on `<html>`.
 
 ## Core Principles
 
-- **Semantic tokens**: use intent-based variables (e.g., surface, text, border)
-- **Theme parity**: light/dark values stay structurally aligned
+- **Semantic tokens**: name variables by purpose (e.g., surface, text, border)
+- **Theme parity**: every token has both a light and a dark value
 - **Consistency**: shared spacing, transitions, and radii
-- **Clarity**: maintain readable contrast across states
+- **Clarity**: keep text readable in every state
 
 ---
 
@@ -77,20 +77,20 @@ A semantic color system designed for light and dark themes. Tokens are defined a
 ## Effects
 
 ### Shadows
-- Card: `shadow-2xl`
-- Button: `shadow-lg` → `shadow-xl` on hover
-- Modal: `shadow-2xl` with backdrop blur
+- Modals and the dashboard sidebar: `shadow-2xl`
+- Cards and buttons: `shadow-lg`, raised with `hover:shadow-md` to `hover:shadow-xl`
+- Modal backdrop: `backdrop-blur-sm`
 
 ### Transitions
 - Duration: `200ms` (fast), `300ms` (standard)
 - Easing: `cubic-bezier(0.4, 0, 0.2, 1)`
-- Scale: `scale-[1.03]` (hover), `scale-[0.98]` (active)
+- Scale: `scale-[1.02]` (hover), `scale-[0.98]` (active)
 
 ### Radius
-- `rounded-lg`, `rounded-xl`, `rounded-2xl` used across layouts
+- Layouts use `rounded-lg`, `rounded-xl`, and `rounded-2xl`
 
 ### Scrollbar
-Scrollbar styling is handled by platform defaults; avoid custom styling unless required for accessibility.
+Scrollbars are 8px wide, with a `--border` thumb on a `--surface` track; Firefox uses `scrollbar-width: thin` with the same colors.
 
 ---
 
@@ -99,22 +99,22 @@ Scrollbar styling is handled by platform defaults; avoid custom styling unless r
 1. **Always use CSS variables** for colors
 2. **Prefer semantic names** over color names
 3. **Test both themes** before shipping
-4. **Validate contrast** for critical text
-5. **Use transitions** for theme switches
+4. **Check contrast** for important text
+5. **Animate** theme switches
 
 ---
 
 ## Contrast Requirements
 
 - Target **WCAG AA** by default (4.5:1 for normal text, 3:1 for large text)
-- Use **text-primary** on surface tokens for primary content
-- Avoid using accent colors for long-form text
+- Use **text-primary** on surfaces for main content
+- Don't use accent colors for long text
 
 ---
 
 ## Theme Implementation
 
-Themes are driven by CSS variables in `frontend/src/styles.css`:
+Themes are driven by CSS variables in `frontend/angular-app/src/styles.css`:
 
 - Light theme: `:root { ... }`
 - Dark theme: `[data-theme='dark'] { ... }`

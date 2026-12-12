@@ -1,19 +1,19 @@
-# 文件
+# 系統文件
 
 [English](./README.md) | **繁體中文**
 
-餐廳點餐系統的完整系統層級文件。本目錄包含適用於整個系統的跨領域文件。
+適用於整個餐廳點餐系統（前端與後端）的文件。
 
 ---
 
 ## 🎯 目的
 
-本文件作為以下內容的唯一真實來源：
+本目錄涵蓋：
 
-- **系統架構** — 高階設計決策與架構模式
-- **設計系統** — UI/UX 指南、色彩系統與主題
-- **開發標準** — 編碼慣例、命名模式與最佳實踐
-- **整合指南** — 前後端元件如何互動
+- **設計系統** — 色彩 token 與主題
+- **慣例** — 翻譯鍵的命名方式
+- **功能導覽** — 各頁面功能說明與截圖
+- **文件導覽** — 前後端文件的位置
 
 ---
 
@@ -23,47 +23,47 @@
 - [**色彩系統**](./color-system.zh-TW.md) — 語意化色彩 token、主題指南與設計原則
 
 ### 架構
-- [**i18n 命名慣例**](./architecture/i18n-naming.zh-TW.md) — 翻譯鍵命名慣例與結構模式
+- [**i18n 命名慣例**](./architecture/i18n-naming.zh-TW.md) — 翻譯鍵的命名與組織方式
 
 ---
 
 ## 🔍 依角色快速導覽
 
 ### 前端開發者
-1. [前端總覽](../frontend/README.zh-TW.md) — 客戶端應用（`angular-app` 等）
+1. [前端總覽](../frontend/README.zh-TW.md) — 用戶端應用（`angular-app` 等）
 2. [色彩系統](./color-system.zh-TW.md) — 設計 token 與主題
-3. [i18n 慣例](./architecture/i18n-naming.zh-TW.md) — 翻譯鍵模式
-4. [前端設定](../frontend/docs/SETUP.zh-TW.md) — 本地開發環境
+3. [i18n 命名慣例](./architecture/i18n-naming.zh-TW.md) — 翻譯鍵的命名方式
+4. [前端設定](../frontend/docs/SETUP.zh-TW.md) — 本機開發環境
 
 ### 後端開發者
 1. [後端總覽](../backend/README.zh-TW.md) — 伺服器應用（`node-api` 等）
-2. [API 文件](../backend/docs/API.zh-TW.md) — REST API 端點與契約
-3. [資料庫架構](../backend/docs/DATABASE.zh-TW.md) — 資料模型與關聯
-4. [認證](../backend/docs/AUTH.zh-TW.md) — 安全與授權
+2. [API 參考](../backend/docs/API.zh-TW.md) — REST 端點與規則
+3. [資料庫設計](../backend/docs/DATABASE.zh-TW.md) — 集合、schema 與索引
+4. [認證與授權](../backend/docs/AUTH.zh-TW.md) — 登入、token 與角色權限
 
 ### 全端開發者
 建議閱讀順序：
-1. [系統概覽](../README.zh-TW.md) — 完整系統理解
-2. [色彩系統](./color-system.zh-TW.md) — UI/UX 一致性
-3. [i18n 慣例](./architecture/i18n-naming.zh-TW.md) — 翻譯模式
-4. [前端總覽](../frontend/README.zh-TW.md) — 客戶端結構
-5. [後端總覽](../backend/README.zh-TW.md) — 伺服器端結構
-6. [API 文件](../backend/docs/API.zh-TW.md) — 整合點
+1. [系統概覽](../README.zh-TW.md) — 系統全貌
+2. [色彩系統](./color-system.zh-TW.md) — 一致的介面色彩
+3. [i18n 命名慣例](./architecture/i18n-naming.zh-TW.md) — 翻譯鍵的命名方式
+4. [前端總覽](../frontend/README.zh-TW.md) — 前端應用的組織方式
+5. [後端總覽](../backend/README.zh-TW.md) — 後端服務的組織方式
+6. [API 參考](../backend/docs/API.zh-TW.md) — 前後端如何串接
 
 ### DevOps 工程師
 從這裡開始：
-1. [維運指南](../backend/docs/OPERATIONS.zh-TW.md) — 部署與維護
-2. [後端設定](../backend/docs/SETUP.zh-TW.md) — 環境配置
-3. [前端設定](../frontend/docs/SETUP.zh-TW.md) — 前端建置配置
+1. [維運手冊](../backend/docs/OPERATIONS.zh-TW.md) — 部署與維護
+2. [後端設定](../backend/docs/SETUP.zh-TW.md) — 環境設定
+3. [前端設定](../frontend/docs/SETUP.zh-TW.md) — 前端建置設定
 
 ---
 
-## 📖 文件哲學
+## 📖 文件原則
 
-- **活文件** — 文件隨程式碼演進
-- **實用範例** — 程式碼片段與真實使用模式
-- **交叉參照** — 互連文件與清晰導覽
-- **版本對齊** — 文件與程式碼版本一致
+- **與程式碼同步** — 程式碼更新時，文件一起更新
+- **實用範例** — 程式碼片段與實際用法
+- **彼此連結** — 相關文件互相連結
+- **版本一致** — 文件中的版本與程式碼一致
 
 ---
 
@@ -72,7 +72,7 @@
 ### 官方文件
 - [Angular 文件](https://angular.dev/docs) — 前端框架參考
 - [NestJS 文件](https://docs.nestjs.com/) — 後端框架參考
-- [MongoDB 文件](https://docs.mongodb.com/) — 資料庫參考
+- [MongoDB 文件](https://www.mongodb.com/docs/) — 資料庫參考
 - [Tailwind CSS](https://tailwindcss.com/docs) — 樣式框架參考
 
 ### 標準與規範

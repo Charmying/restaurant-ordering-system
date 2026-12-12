@@ -1,42 +1,42 @@
-# 專案初始化與本地設定
+# 前端設定
 
 [English](./SETUP.md) | **繁體中文**
 
-## Monorepo 目錄
+## Monorepo 結構
 
-可安裝依賴並執行的 Angular 應用位於 **`angular-app/`**（在 repo 的 `frontend/` 底下）。以下所有 `npm` 指令請在該目錄執行：
+Angular 應用位於 **`angular-app/`**（在 repo 的 `frontend/` 底下）。以下所有 `npm` 指令請在該目錄執行：
 
 ```bash
 cd angular-app
 ```
 
-套件設定見 `angular-app/package.json`（本 repo 於該檔宣告 `npm@10.9.4`）。
+套件資訊在 `angular-app/package.json`（其中宣告了 `npm@10.9.4`）。
 
 ---
 
-本前端使用 Angular CLI 初始化並支援 Tailwind CSS。
+本前端以 Angular CLI 建立，並以 Tailwind CSS 撰寫樣式。
 
 ```bash
 npx @angular/cli@latest new restaurant-ordering-system
 ```
 
-選擇的選項：
+建立時的選項：
 
 - 樣式系統：Tailwind CSS
-- 伺服器端渲染 (SSR)：否
+- 伺服器端渲染（SSR）：否
 - AI 工具：無
 
 ---
 
 ## 前置需求
 
-- Node.js (Angular CLI 需要)
-- npm（見 `angular-app/package.json` 中的工具鏈版本）
+- Node.js 20.19+、22.12+ 或 24+（Angular CLI 21 需要）
+- npm（版本固定在 `angular-app/package.json`）
 - 支援 ES2022 的現代瀏覽器
 
 ---
 
-## 本地開發
+## 本機開發
 
 ```bash
 cd angular-app
@@ -44,7 +44,7 @@ npm install
 npm start
 ```
 
-開發伺服器預設運行於 `http://localhost:4200/`。
+開發伺服器預設執行於 `http://localhost:4200/`。
 
 ---
 
@@ -68,7 +68,7 @@ npm test
 ## 疑難排解
 
 ### 埠號已被使用
-如果埠號 4200 被佔用，執行：
+若 4200 埠已被佔用，請執行：
 
 ```bash
 cd angular-app

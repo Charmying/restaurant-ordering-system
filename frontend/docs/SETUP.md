@@ -1,10 +1,10 @@
-# Project Initialization & Local Setup
+# Frontend Setup
 
 **English** | [繁體中文](./SETUP.zh-TW.md)
 
-## Monorepo layout
+## Monorepo Layout
 
-The installable Angular app lives in **`angular-app/`** (under the repository `frontend/` folder). Run every `npm` command below from that directory:
+The Angular app lives in **`angular-app/`** (under the repository `frontend/` folder). Run every `npm` command below from that directory:
 
 ```bash
 cd angular-app
@@ -14,13 +14,13 @@ Package metadata is in `angular-app/package.json` (this repo declares `npm@10.9.
 
 ---
 
-This frontend was initialized with Angular CLI and Tailwind CSS support.
+This frontend was generated with the Angular CLI and uses Tailwind CSS for styling.
 
 ```bash
 npx @angular/cli@latest new restaurant-ordering-system
 ```
 
-Selected options:
+Options chosen:
 
 - Stylesheet system: Tailwind CSS
 - Server-Side Rendering (SSR): No
@@ -30,9 +30,9 @@ Selected options:
 
 ## Prerequisites
 
-- Node.js (required for Angular CLI)
-- npm (see `angular-app/package.json` for the locked toolchain)
-- Modern browser with ES2022 support
+- Node.js 20.19+, 22.12+, or 24+ (required by Angular CLI 21)
+- npm (the version is pinned in `angular-app/package.json`)
+- A modern browser with ES2022 support
 
 ---
 
@@ -76,7 +76,7 @@ npm start -- --port 4201
 ```
 
 ### Build or Install Errors
-Clear cache and reinstall dependencies:
+Clear the cache and reinstall dependencies:
 
 ```bash
 cd angular-app

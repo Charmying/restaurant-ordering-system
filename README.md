@@ -2,22 +2,22 @@
 
 **English** | [繁體中文](./README.zh-TW.md)
 
-[Page Function Description](./docs/page-function-description/page-function-description.md) — Page functionality overview
+[Feature Guide](./docs/page-function-description/page-function-description.md) — What each page does
 
-A full-stack restaurant ordering and management system developed as a personal engineering project. The system demonstrates frontend and backend integration, database management, authentication, and real-time communication. It has undergone local functional testing but has not yet been validated in a production restaurant environment.
+A full-stack restaurant ordering and management system, built as a personal project to practice frontend and backend integration, databases, authentication, and real-time communication. It was deployed to production with MongoDB and is offline for now. The code can go back online once it's pointed at a database and the settings are adjusted. The Feature Guide above walks through every page with screenshots.
 
 ---
 
 ## 🎯 What is This?
 
-A full-stack restaurant ordering platform that bridges the gap between customer convenience and operational excellence. Customers scan QR codes to order, while staff manage everything through a comprehensive dashboard.
+Guests scan the QR code on their table to order from their phones, and new orders show up on the staff dashboard in real time. Staff also manage tables, the menu, store info, messages, sales reports, and accounts from the dashboard.
 
 ---
 
 ## ⚡ Quick Start
 
 ### Prerequisites
-- Node.js v18+
+- Node.js 20.19+, 22.12+, or 24+
 - npm v10+
 - MongoDB (local or cloud)
 
@@ -28,7 +28,7 @@ A full-stack restaurant ordering platform that bridges the gap between customer 
 git clone https://github.com/Charmying/restaurant-ordering-system
 cd restaurant-ordering-system
 
-# 2. Start Backend
+# 2. Start the backend
 cd backend/node-api
 npm install
 cp .env.example .env
@@ -36,7 +36,7 @@ cp .env.example .env
 npm run start
 # API runs on http://localhost:4000
 
-# 3. Start Frontend (in new terminal)
+# 3. Start the frontend (in a new terminal, from the repository root)
 cd frontend/angular-app
 npm install
 npm run start
@@ -47,12 +47,12 @@ npm run start
 
 ## 🌟 Core Features
 
-- **📱 QR Code Ordering** — Customers scan table QR codes to browse menu and place orders
-- **🎛️ Admin Dashboard** — Complete management for tables, orders, menu, categories, store settings, analytics, and users
-- **🌍 Multi-language** — English and Traditional Chinese with inline content editing
-- **🎨 Light/Dark Theme** — Sophisticated theme system with semantic design tokens
+- **📱 QR Code Ordering** — Guests scan the QR code on their table to browse the menu and order
+- **🎛️ Admin Dashboard** — Manage tables, orders, menu items, categories, store info, the message board, sales reports, and users
+- **🌍 Multi-language** — English and Traditional Chinese; menu items and store info are stored in both languages
+- **🎨 Light/Dark Theme** — Theme system built on semantic design tokens
 - **⚡ Real-time Updates** — WebSocket-powered live order and status updates
-- **🔒 Secure Authentication** — JWT-based auth with role-based access control
+- **🔒 Authentication** — JWT access and refresh tokens with role-based access control
 
 ---
 
@@ -80,21 +80,21 @@ npm run start
 - [Backend Setup](./backend/docs/SETUP.md) — Backend development environment
 
 ### 🏗️ Architecture
-- [System Architecture](./docs/README.md) — High-level system design
-- [Frontend overview](./frontend/README.md) — Client applications (`angular-app`, …)
-- [Backend overview](./backend/README.md) — Server applications (`node-api`, …)
+- [System Documentation](./docs/README.md) — Documentation shared by the frontend and backend
+- [Frontend Overview](./frontend/README.md) — Client applications (`angular-app`, …)
+- [Backend Overview](./backend/README.md) — Server applications (`node-api`, …)
 
 ### 📖 Development Guides
 - [Color System](./docs/color-system.md) — Design tokens and theming
-- [i18n Conventions](./docs/architecture/i18n-naming.md) — Translation key patterns
-- [Page Function Description](./docs/page-function-description/page-function-description.md) — Page functionality overview
-- [API Documentation](./backend/docs/API.md) — REST API reference
+- [i18n Naming Conventions](./docs/architecture/i18n-naming.md) — How translation keys are named
+- [Feature Guide](./docs/page-function-description/page-function-description.md) — What each page does
+- [API Reference](./backend/docs/API.md) — REST endpoints and rules
 - [WebSocket Events](./backend/docs/WEBSOCKET.md) — Real-time event specifications
 
 ### 🔐 Security & Operations
-- [Authentication Guide](./backend/docs/AUTH.md) — Security model and authorization
-- [Database Schema](./backend/docs/DATABASE.md) — Data models and relationships
-- [Operations Guide](./backend/docs/OPERATIONS.md) — Deployment and maintenance
+- [Authentication and Authorization](./backend/docs/AUTH.md) — Login, tokens, and roles
+- [Database Design](./backend/docs/DATABASE.md) — Collections, schemas, and indexes
+- [Operations Runbook](./backend/docs/OPERATIONS.md) — Deployment and maintenance
 
 ---
 
@@ -103,17 +103,16 @@ npm run start
 ```text
 restaurant-ordering-system/
 ├── backend/
-│   ├── docs/              # Shared backend engineering documentation
+│   ├── docs/              # Backend engineering docs
 │   ├── node-api/          # NestJS service (source, package.json)
 │   └── README.md
 ├── frontend/
-│   ├── docs/              # Shared frontend setup / dependency docs
+│   ├── docs/              # Frontend setup and dependency docs
 │   ├── angular-app/       # Angular client (source, package.json)
 │   └── README.md
 ├── docs/                  # System-level documentation
 │   ├── architecture/
 │   └── README.md
-├── CHANGELOG.md
 ├── LICENSE
 └── README.md
 ```

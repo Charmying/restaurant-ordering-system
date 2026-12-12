@@ -1,8 +1,8 @@
-# 前端（客戶端應用）
+# 前端總覽
 
 [English](./README.md) | **繁體中文**
 
-本資料夾放顧客端與店內後台等 Web 客戶端。目前實作為 **`angular-app/`**（Angular）。日後可於此層級新增其他框架的應用（例如 React）。
+本資料夾存放顧客與店員使用的 Web 應用。目前的應用是 **`angular-app/`**（Angular），日後可在旁邊新增其他框架的版本，例如 React。
 
 ---
 
@@ -10,8 +10,8 @@
 
 | 位置 | 內容 |
 |------|------|
-| [`docs/`](./docs/README.zh-TW.md) | 索引與預設客戶端之設定／依賴（目前為 `angular-app/`）；新增應用時於此補連結 |
-| [`angular-app/docs/`](./angular-app/docs/README.zh-TW.md) | Angular 專屬說明（例如 i18n 實作） |
+| [`docs/`](./docs/README.zh-TW.md) | 共用的設定與依賴說明（目前以 `angular-app/` 為準）；新增應用時請在此加上連結 |
+| [`angular-app/docs/`](./angular-app/docs/README.zh-TW.md) | Angular 專屬說明（例如 i18n 設定） |
 | [`angular-app/README.zh-TW.md`](./angular-app/README.zh-TW.md) | Angular 應用總覽與快速開始 |
 
 ---
@@ -24,4 +24,4 @@ npm install
 npm start
 ```
 
-預設於 `http://localhost:4200/` 執行。詳見 [`docs/SETUP.zh-TW.md`](./docs/SETUP.zh-TW.md)。
+應用程式預設在 `http://localhost:4200/` 執行。詳見 [`docs/SETUP.zh-TW.md`](./docs/SETUP.zh-TW.md)。

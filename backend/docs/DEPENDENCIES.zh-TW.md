@@ -1,22 +1,22 @@
-# 依賴架構
+# 後端依賴套件
 
 [English](./DEPENDENCIES.md) | **繁體中文**
 
-本文件解釋依賴存在的原因與引入新依賴的限制。套件宣告於 NestJS 服務的 **`backend/node-api/package.json`**。若日後新增其他後端（例如 `java-api/`），各服務應維護各自的相依清單。
+本文件說明每個依賴存在的原因，以及新增依賴的規則。NestJS 服務的依賴宣告在 **`backend/node-api/package.json`**；日後若新增其他後端（例如 `java-api/`），各自維護自己的依賴清單。
 
 ---
 
-## 執行時依賴
+## 執行階段依賴
 
 ### 平台
 - `@nestjs/common`、`@nestjs/core`、`@nestjs/platform-express`
-    - 框架執行時、DI、controller/guard/filter/interceptor 原語
+    - 框架執行環境、DI，以及 controller/guard/filter/interceptor 等基礎元件
 
-### 配置
+### 設定
 - `@nestjs/config`
-    - 服務中的型別化配置存取
+    - 在服務中以型別安全的方式讀取設定
 - `joi`
-    - 啟動時環境契約驗證
+    - 啟動時驗證環境變數
 
 ### 資料層
 - `@nestjs/mongoose`、`mongoose`
@@ -24,15 +24,15 @@
 
 ### 認證
 - `@nestjs/jwt`、`@nestjs/passport`、`passport`、`passport-jwt`
-    - JWT 簽署/驗證與認證策略整合
+    - JWT 簽署與驗證，以及認證策略整合
 
 ### 即時
 - `@nestjs/websockets`、`@nestjs/platform-socket.io`、`socket.io`
-    - 伺服器端事件廣播命名空間
+    - 透過 `/events` 命名空間廣播伺服器事件
 
 ### API 文件
 - `@nestjs/swagger`
-    - OpenAPI 生成與 Swagger UI
+    - 產生 OpenAPI 規格與 Swagger UI
 
 ### 安全與驗證
 - `bcryptjs`
@@ -44,11 +44,11 @@
 
 ### 工具
 - `qrcode`
-    - 桌位啟動流程的 QR 圖片生成
+    - 開桌時產生 QR Code 圖片
 - `uuid`
-    - 會話 token 生成
+    - 產生開桌 token
 - `reflect-metadata`、`rxjs`
-    - NestJS 執行時生態系統需求
+    - NestJS 執行環境所需
 
 ---
 
@@ -67,18 +67,18 @@
 - `@nestjs/testing`、`jest`、`ts-jest`、`supertest`
 
 ### 型別定義
-- 執行時函式庫與測試工具的 `@types/*` 套件
+- 執行階段函式庫與測試工具的 `@types/*` 套件
 
 ---
 
-## 依賴治理規則
+## 新增依賴的規則
 
-1. 僅在明確能力缺口時新增依賴
-2. 優先選擇成熟且廣泛維護的函式庫
-3. 最小化重疊
-4. 保持執行時依賴表面小以降低安全與升級風險
-5. 對於每個新依賴，記錄：
-    - 為何內建程式碼不足
+1. 只在確實缺少某項能力時新增依賴，不為了方便而加
+2. 優先選擇成熟且持續維護的函式庫
+3. 避免重疊：同一需求不引入第二個函式庫
+4. 執行階段依賴越少越好，以降低安全與升級風險
+5. 每個新依賴都要記錄：
+    - 為什麼現有程式碼不夠用
     - 在哪裡使用
     - 預期的長期維護負擔
 
@@ -86,13 +86,13 @@
 
 ## 升級策略
 
-1. 在專注的 PR 中更新依賴
-2. 執行
+1. 以小而單一目的的 PR 升級依賴
+2. 執行：
     - lint
     - 單元測試
-    - e2e 測試
-3. 重新驗證
+    - e2e 測試（端點行為可能改變時）
+3. 重新驗證：
     - 認證流程
-    - 種子流程
-    - websocket 事件發射
-4. 如果行為或配置變更，更新文件
+    - 初始資料流程
+    - WebSocket 事件發送
+4. 行為或設定有變更時，更新文件

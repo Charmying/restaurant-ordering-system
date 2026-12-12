@@ -1,8 +1,8 @@
-# Project Setup and Local Development
+# Backend Setup
 
 **English** | [繁體中文](./SETUP.zh-TW.md)
 
-## Monorepo layout
+## Monorepo Layout
 
 The runnable NestJS service lives in **`node-api/`** (under the repository `backend/` folder). Run every `npm` command below from that directory:
 
@@ -10,32 +10,33 @@ The runnable NestJS service lives in **`node-api/`** (under the repository `back
 cd node-api
 ```
 
-Environment and package metadata are in `node-api/.env` and `node-api/package.json`.
+Environment variables live in `node-api/.env`, and package metadata in `node-api/package.json`.
 
 ---
 
 The backend is a NestJS service that exposes:
 
 - REST API under `/api/*`
-- Swagger UI under `/api/docs`
-- Socket.IO namespace under `/events`
+- Swagger UI at `/api/docs`
+- Socket.IO namespace at `/events`
 
 ---
 
 ## Prerequisites
 
-- Node.js 18+ (LTS recommended)
-- npm 9+
-- MongoDB instance (local or Atlas)
+- Node.js 20.19+ (LTS recommended)
+- npm 10+
+- A MongoDB instance (local or Atlas)
 
 Recommended:
 
 - `mongosh` for DB diagnostics
-- Postman/Insomnia for API tests
+- Postman or Insomnia for API testing
 
 ---
 
 ## Quick Start
+
 ### 1. Install dependencies
 
 ```bash
@@ -43,7 +44,7 @@ cd node-api
 npm install
 ```
 
-### 2. Create environment file
+### 2. Create the environment file
 macOS/Linux:
 
 ```bash
@@ -58,14 +59,14 @@ cd node-api
 Copy-Item .env.example .env
 ```
 
-### 3. Fill required variables
+### 3. Fill in the required variables
 At minimum:
 
 - `MONGO_URI`
-- `JWT_ACCESS_SECRET` (min 32 chars)
-- `JWT_REFRESH_SECRET` (min 32 chars)
+- `JWT_ACCESS_SECRET` (at least 32 characters)
+- `JWT_REFRESH_SECRET` (at least 32 characters)
 
-### 4. Start development server
+### 4. Start the development server
 ```bash
 cd node-api
 npm run start:dev
@@ -80,21 +81,21 @@ Swagger: `http://localhost:4000/api/docs`
 ## Environment Variables
 
 Variables are validated by Joi at startup (`node-api/src/config/env.validation.ts`).
-Invalid or missing required values stop the process early.
+An invalid or missing required value stops the app at startup.
 
 | Variable | Required | Default | Notes |
 |---|---|---|---|
 | `NODE_ENV` | No | `development` | `development`, `production`, `test` |
 | `PORT` | No | `4000` | HTTP listen port |
 | `MONGO_URI` | Yes | - | MongoDB connection URI |
-| `FRONTEND_URL` | No | `http://localhost:4200` | CORS origin source; app also includes `http://localhost:4200` fallback |
-| `JWT_ACCESS_SECRET` | Yes | - | Access token secret, min 32 chars |
-| `JWT_REFRESH_SECRET` | Yes | - | Refresh token secret, min 32 chars |
+| `FRONTEND_URL` | No | `http://localhost:4200` | Allowed CORS origin(s), comma-separated; `http://localhost:4200` is always allowed |
+| `JWT_ACCESS_SECRET` | Yes | - | Access token secret, at least 32 characters |
+| `JWT_REFRESH_SECRET` | Yes | - | Refresh token secret, at least 32 characters |
 | `JWT_ACCESS_EXPIRES_IN` | No | `24h` | Access token TTL |
 | `JWT_REFRESH_EXPIRES_IN` | No | `30d` | Refresh token TTL |
-| `SUPERADMIN_USERNAME` | No | `Charmy` | Seed superadmin username |
-| `SUPERADMIN_PASSWORD` | No | `Charmying` | Seed superadmin password |
-| `RESET_SUPERADMIN` | No | `false` | If true, resets existing superadmin credentials on startup |
+| `SUPERADMIN_USERNAME` | No | `Charmy` | Username for the seeded superadmin |
+| `SUPERADMIN_PASSWORD` | No | `Charmying` | Password for the seeded superadmin |
+| `RESET_SUPERADMIN` | No | `false` | If `true`, resets the existing superadmin's credentials at startup |
 
 ---
 
@@ -102,22 +103,22 @@ Invalid or missing required values stop the process early.
 
 | Script | Purpose |
 |---|---|
-| `npm run start` | Start app normally |
-| `npm run start:dev` | Start with file watcher |
-| `npm run start:debug` | Start with debugger + watcher |
+| `npm run start` | Start the app |
+| `npm run start:dev` | Start in watch mode |
+| `npm run start:debug` | Start with the debugger in watch mode |
 | `npm run build` | Compile to `dist` |
-| `npm run start:prod` | Run production build |
-| `npm run seed` | Run seed process only |
-| `npm run lint` | ESLint auto-fix |
-| `npm run format` | Prettier format |
-| `npm test` | Unit tests |
-| `npm run test:watch` | Unit tests in watch mode |
-| `npm run test:cov` | Unit tests with coverage |
-| `npm run test:e2e` | End-to-end tests |
+| `npm run start:prod` | Run the production build |
+| `npm run seed` | Run the seed only |
+| `npm run lint` | Run ESLint with auto-fix |
+| `npm run format` | Format with Prettier |
+| `npm test` | Run unit tests |
+| `npm run test:watch` | Run unit tests in watch mode |
+| `npm run test:cov` | Run unit tests with coverage |
+| `npm run test:e2e` | Run end-to-end tests |
 
 ---
 
-## Production Boot Sequence
+## Running in Production
 
 ```bash
 cd node-api
@@ -128,30 +129,30 @@ npm run start:prod
 Production checklist:
 
 1. `NODE_ENV=production`
-2. Strong JWT secrets configured
-3. `MONGO_URI` points to production cluster
-4. `FRONTEND_URL` set to production frontend origin(s)
+2. Strong JWT secrets are set
+3. `MONGO_URI` points to the production cluster
+4. `FRONTEND_URL` is set to the production frontend origin(s)
 
 ---
 
 ## Troubleshooting
 
-### Port already in use
-Set another port in `.env`:
+### Port Already in Use
+Set a different port in `.env`:
 
 ```env
 PORT=4001
 ```
 
-### MongoDB connection failed
+### MongoDB Connection Failed
 ```bash
 mongosh "mongodb://localhost:27017/restaurant-ordering"
 ```
 
-### Environment validation failed
-Inspect startup logs and compare variables with `node-api/src/config/env.validation.ts`.
+### Environment Validation Failed
+Check the startup logs and compare your variables with `node-api/src/config/env.validation.ts`.
 
-### Clean reinstall
+### Clean Reinstall
 macOS/Linux:
 
 ```bash

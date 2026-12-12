@@ -1,8 +1,8 @@
-# Backend
+# Node API
 
 **English** | [繁體中文](./README.zh-TW.md)
 
-Enterprise-grade NestJS backend for the restaurant ordering system. Production-ready API server with comprehensive REST endpoints, real-time WebSocket communication, and robust authentication.
+NestJS backend for the restaurant ordering system: a REST API, real-time Socket.IO events, and JWT authentication with role-based access control.
 
 ---
 
@@ -13,52 +13,35 @@ npm install
 cp .env.example .env
 # Configure .env with your MongoDB URI and JWT secrets
 npm run start
-# API runs on http://localhost:4000
+# API runs on http://localhost:4000, Swagger UI on http://localhost:4000/api/docs
 ```
+
+On startup, the app seeds the tables, a superadmin account, and the store name. See [SEED.md](../docs/SEED.md).
 
 ---
 
 ## 🏗️ Architecture Overview
 
-### Modern NestJS Patterns
-- **Modular Architecture** — Domain-driven module organization
-- **Dependency Injection** — Clean, testable service architecture
-- **Decorators & Metadata** — Declarative programming model
-- **Type Safety** — Strong TypeScript typing throughout
-
-### Architectural Principles
-- **Domain-Oriented Modules** — Business logic organized by domain
+- **Domain Modules** — Auth, users, tables, orders, menu, categories, store info, messages, and service calls each have their own module, and the `events` module holds the Socket.IO gateway
 - **Thin Controllers** — Controllers handle HTTP, services handle business logic
-- **Centralized Policies** — Cross-cutting concerns in common modules
-- **Explicit Validation** — DTOs for all input validation
-- **Standardized Responses** — Consistent API response envelopes
+- **Global Guards** — `JwtAuthGuard` and `RolesGuard` run on every route; `@Public()` and `@Roles()` mark the exceptions
+- **Validated Input** — A global `ValidationPipe` validates every DTO and rejects fields the DTO doesn't declare
+- **Consistent Responses** — `TransformInterceptor` wraps results as `{ success: true, data }`, and `AllExceptionsFilter` formats errors
 
 ---
 
 ## 🛠️ Technology Stack
 
-### Core Framework
-- **NestJS 11** — Progressive Node.js framework with TypeScript
-- **Express Platform** — HTTP server foundation
-- **Socket.IO** — Real-time WebSocket communication
-- **Reflect Metadata** — Decorator and metadata support
-
-### Database & ORM
-- **MongoDB** — NoSQL document database
-- **Mongoose** — Elegant MongoDB object modeling
-- **TypeScript Integration** — Strong typing for database operations
-
-### Authentication & Security
-- **JWT (JSON Web Tokens)** — Stateless authentication
-- **Passport.js** — Authentication middleware
-- **bcryptjs** — Secure password hashing
-- **Helmet** — Security header middleware
-- **class-validator** — Input validation and sanitization
-
-### API Documentation
-- **Swagger/OpenAPI** — Interactive API documentation
-- **@nestjs/swagger** — Automatic OpenAPI generation
-- **TypeScript Decorators** — Rich API metadata
+| Area | Technology |
+|---|---|
+| Framework | NestJS 11 (Express) |
+| Database | MongoDB with Mongoose |
+| Real-time | Socket.IO (`@nestjs/websockets`) |
+| Authentication | Passport with `passport-jwt`, bcryptjs |
+| Validation | class-validator, class-transformer |
+| Security headers | Helmet |
+| API docs | `@nestjs/swagger` |
+| QR codes | `qrcode`, `uuid` |
 
 ---
 
@@ -68,210 +51,146 @@ npm run start
 backend/
 ├── docs/                                 # Backend documentation
 │   ├── README.md                         # Documentation index
-│   ├── API.md                            # REST API documentation
+│   ├── API.md                            # REST API reference
 │   ├── ARCHITECTURE.md                   # Architecture patterns
 │   ├── AUTH.md                           # Authentication & authorization
-│   ├── DATABASE.md                       # Database schema
+│   ├── DATABASE.md                       # Database design
 │   ├── DEPENDENCIES.md                   # Package dependencies
 │   ├── OPERATIONS.md                     # Deployment & operations
 │   ├── SETUP.md                          # Development setup
 │   ├── SEED.md                           # Database seeding
 │   └── WEBSOCKET.md                      # Real-time events
-├── src/                                  # Application source code
-│   ├── common/                           # Cross-cutting concerns
-│   │   ├── decorators/                   # Custom decorators
-│   │   ├── filters/                      # Exception filters
-│   │   ├── guards/                       # Auth guards
-│   │   ├── interceptors/                 # Request/response interceptors
-│   │   ├── middlewares/                  # Custom middleware
-│   │   ├── pipes/                        # Data transformation pipes
-│   │   └── utils/                        # Utility functions
-│   ├── modules/                          # Business domain modules
-│   │   ├── auth/                         # Authentication
-│   │   ├── users/                        # User management
-│   │   ├── tables/                       # Table management
-│   │   ├── orders/                       # Order processing
-│   │   ├── menu/                         # Menu and items
-│   │   ├── categories/                   # Menu categories
-│   │   ├── store/                        # Store configuration
-│   │   ├── messages/                     # Messaging system
-│   │   ├── reports/                      # Analytics and reports
-│   │   └── websocket/                    # Real-time events
-│   ├── config/                           # Configuration management
-│   ├── app.module.ts                     # Root module
-│   └── main.ts                           # Application entry point
-├── test/                                 # End-to-end tests
-├── .env.example                          # Environment template
-├── nest-cli.json                         # NestJS CLI config
-├── tsconfig.json                         # TypeScript config
-├── package.json                          # Dependencies
-└── README.md                             # This file
+└── node-api/                             # NestJS application
+    ├── src/
+    │   ├── common/                       # Cross-cutting concerns
+    │   │   ├── constants/                # Role hierarchy and shared constants
+    │   │   ├── controllers/              # Health check
+    │   │   ├── decorators/               # @CurrentUser, @Public, @Roles
+    │   │   ├── filters/                  # Global exception filter
+    │   │   ├── guards/                   # JWT and role guards
+    │   │   ├── interceptors/             # Response envelope
+    │   │   ├── interfaces/               # JWT payload
+    │   │   ├── policies/                 # Role policy
+    │   │   └── types/                    # Localized string types
+    │   ├── config/                       # Environment validation
+    │   ├── modules/                      # Domain modules
+    │   │   ├── auth/                     # Login, token refresh, logout
+    │   │   ├── categories/               # Category order
+    │   │   ├── events/                   # Socket.IO gateway
+    │   │   ├── menu/                     # Menu items
+    │   │   ├── messages/                 # Staff message board
+    │   │   ├── orders/                   # Orders and sales reports
+    │   │   ├── service-calls/            # Service calls from tables
+    │   │   ├── store-info/               # Store details
+    │   │   ├── tables/                   # Tables, QR tokens, and checkout
+    │   │   └── users/                    # Staff accounts
+    │   ├── seed/                         # Database seeding
+    │   ├── app.module.ts                 # Root module
+    │   └── main.ts                       # Application entry point
+    ├── test/                             # End-to-end test setup
+    ├── .env.example                      # Environment template
+    ├── nest-cli.json                     # NestJS CLI config
+    ├── tsconfig.json                     # TypeScript config
+    ├── package.json                      # Dependencies
+    └── README.md                         # This file
 ```
 
 ### Module Pattern
-Each domain module follows a consistent organization:
+Most domain modules share this layout:
 
 ```text
 module-name/
+├── dto/                                  # Request DTOs
+├── enums/                                # Status and role enums
+├── schemas/                              # Mongoose schemas
+├── module-name.controller.ts             # HTTP routes
 ├── module-name.module.ts                 # Module definition
-├── module-name.controller.ts             # HTTP request handlers
-├── module-name.service.ts                # Business logic
-├── module-name.dto.ts                    # Data transfer objects
-└── module-name.schema.ts                 # Database schema
+└── module-name.service.ts                # Business logic
 ```
 
 ---
 
-## 🔌 Core API Endpoints
+## 🔌 API
 
-### Authentication
-```bash
-POST   /api/auth/login                    # User authentication
-POST   /api/auth/register                 # User registration
-POST   /api/auth/refresh                  # Token refresh
-POST   /api/auth/logout                   # User logout
-```
+All routes are prefixed with `/api`, and Swagger UI is served at `/api/docs`.
 
-### User Management
-```bash
-GET    /api/users                         # List users (admin)
-GET    /api/users/:id                     # Get user details
-PUT    /api/users/:id                     # Update user
-DELETE /api/users/:id                     # Delete user
-```
+| Area | Path | Covers |
+|---|---|---|
+| Auth | `/api/auth` | Login, token refresh, logout, token verification |
+| Users | `/api/users` | Staff accounts and password changes |
+| Tables | `/api/tables` | Opening a table with a new QR token, checkout, force reset |
+| Orders | `/api/orders` | Placing, serving, completing, and cancelling orders; sales reports |
+| Menu | `/api/menu` | Public menu and menu item management |
+| Categories | `/api/categories` | Category order |
+| Store info | `/api/store-info` | Store details shown to guests |
+| Messages | `/api/messages` | Staff message board and pinning |
+| Service calls | `/api/service-calls` | Guests calling staff to the table |
+| Health | `/api/health` | Health check |
 
-### Table Management
-```bash
-GET    /api/tables                        # List tables
-POST   /api/tables                        # Create table
-GET    /api/tables/:id                    # Get table details
-PUT    /api/tables/:id                    # Update table
-DELETE /api/tables/:id                    # Delete table
-POST   /api/tables/:id/qr                 # Generate QR code
-```
-
-### Order Management
-```bash
-GET    /api/orders                        # List orders
-POST   /api/orders                        # Create order
-GET    /api/orders/:id                    # Get order details
-PUT    /api/orders/:id                    # Update order status
-DELETE /api/orders/:id                    # Cancel order
-GET    /api/orders/table/:tableId         # Orders by table
-```
-
-### Menu Management
-```bash
-GET    /api/menu                          # Get full menu
-GET    /api/menu/categories               # Get categories
-GET    /api/menu/items                    # Get menu items
-POST   /api/menu/items                    # Create menu item
-PUT    /api/menu/items/:id                # Update menu item
-DELETE /api/menu/items/:id                # Delete menu item
-```
-
-For complete API documentation, see [API.md](../docs/API.md)
+For every route with its access level and rules, see [API.md](../docs/API.md).
 
 ---
 
 ## 🔐 Authentication & Security
 
-### JWT-Based Authentication
-- **Access Tokens**: Short-lived JWT tokens
-- **Refresh Tokens**: Long-lived refresh tokens
-- **Token Rotation**: Automatic refresh token rotation
-- **Secure Storage**: HttpOnly cookies for refresh tokens
+### JWT Authentication
+- **Access and Refresh Tokens** — Both are JWTs, valid for 24 hours and 30 days by default (`JWT_ACCESS_EXPIRES_IN`, `JWT_REFRESH_EXPIRES_IN`)
+- **Token Rotation** — Every refresh issues a new pair and replaces the refresh token stored in the database
+- **Logout** — Clears the stored refresh token, so the old one can't be reused
+- **Roles** — Employee, Manager, and Superadmin form a hierarchy; `@Roles()` sets the minimum role a route needs
 
 ### Security Measures
-- **Password Hashing**: bcryptjs with salt rounds
-- **Input Validation**: Comprehensive DTO validation
-- **Rate Limiting**: Request throttling per endpoint
-- **CORS Configuration**: Secure cross-origin requests
-- **Security Headers**: Helmet middleware for security headers
-- **SQL Injection Prevention**: Mongoose ODM protection
+- **Password Hashing** — bcryptjs with 12 salt rounds
+- **Input Validation** — The global `ValidationPipe` rejects requests with fields a DTO doesn't declare
+- **CORS** — HTTP routes allow only `FRONTEND_URL` and `http://localhost:4200`; the Socket.IO gateway accepts any origin
+- **Security Headers** — Helmet
+- **Not Yet Implemented** — Rate limiting and authentication on the Socket.IO channel
 
-For detailed authentication flows, see [AUTH.md](../docs/AUTH.md)
+For detailed authentication flows, see [AUTH.md](../docs/AUTH.md).
 
 ---
 
 ## 🔄 Real-Time Communication
 
-### WebSocket Events
-Real-time updates through Socket.IO:
+The `/events` Socket.IO namespace broadcasts every event to all connected clients. It has no rooms and no authentication yet.
 
-#### Connection Events
 ```typescript
-// Client connection
-socket.emit('join-room', { tableId: 'table-123' });
+import { io } from 'socket.io-client';
 
-// Server responses
-socket.on('order-updated', (order) => { /* handle */ });
-socket.on('table-status-changed', (table) => { /* handle */ });
+const socket = io('http://localhost:4000/events');
+socket.on('order:created', (order) => { /* handle */ });
+socket.on('table:activated', ({ tableNumber }) => { /* handle */ });
 ```
 
-#### Event Types
-- **Order Events**: Order creation, status updates, completion
-- **Table Events**: Table status changes, QR code updates
-- **System Events**: Maintenance notifications, system alerts
-- **Message Events**: Staff communications, announcements
+| Area | Events |
+|---|---|
+| Orders | `order:created`, `order:served`, `order:completed`, `order:cancelled` |
+| Tables | `table:activated`, `table:checkoutStarted`, `table:checkoutCompleted`, `table:forceReset` |
+| Menu | `menu.created`, `menu.updated`, `menu.deleted` |
+| Users | `user.created`, `user.deleted` |
+| Messages | `newMessage`, `messageUpdated`, `messagePinned`, `messageDeleted`, `allMessagesDeleted` |
+| Service calls | `serviceCall`, `serviceCallHandled` |
 
-For complete WebSocket documentation, see [WEBSOCKET.md](../docs/WEBSOCKET.md)
+For event payloads, see [WEBSOCKET.md](../docs/WEBSOCKET.md).
 
 ---
 
 ## 🗄️ Database Design
 
-### MongoDB Collections
-```typescript
-// Users Collection
-interface User {
-  _id: ObjectId;
-  email: string;
-  password: string; // bcrypt hash
-  role: UserRole;
-  profile: UserProfile;
-  createdAt: Date;
-  updatedAt: Date;
-}
+| Collection | Main fields |
+|---|---|
+| `users` | `username`, `password` (bcrypt hash), `role`, `refreshToken` |
+| `tables` | `tableNumber`, `status`, `qrCodeToken`, `qrCodeUrl`, `qrCodeImage`, `totalAmount`, `orderItems` |
+| `orders` | `tableNumber`, `items`, `total`, `status`, `token`, `completedAt` |
+| `menuitems` | `name`, `description`, `price`, `category`, `categoryOrder`, `image`, `available`, `customFields` |
+| `categoryorders` | `categories` |
+| `storeinfos` | `label`, `value`, `order`, `isStoreName`, `isDeletable` |
+| `messages` | `userId`, `username`, `content`, `isPinned` |
+| `servicecalls` | `tableNumber`, `status`, `handledAt` |
 
-// Tables Collection
-interface Table {
-  _id: ObjectId;
-  number: string;
-  capacity: number;
-  status: TableStatus;
-  qrCode: string;
-  location?: string;
-  createdAt: Date;
-  updatedAt: Date;
-}
+Menu item names, descriptions, and store info are stored in both Chinese and English (`{ zh, en }`).
 
-// Orders Collection
-interface Order {
-  _id: ObjectId;
-  tableId: ObjectId;
-  items: OrderItem[];
-  status: OrderStatus;
-  totalAmount: number;
-  createdAt: Date;
-  updatedAt: Date;
-}
-
-// Menu Items Collection
-interface MenuItem {
-  _id: ObjectId;
-  name: string;
-  description: string;
-  price: number;
-  category: ObjectId;
-  available: boolean;
-  images: string[];
-  createdAt: Date;
-  updatedAt: Date;
-}
-```
-
-For complete database schema, see [DATABASE.md](../docs/DATABASE.md)
+For the full database design, see [DATABASE.md](../docs/DATABASE.md).
 
 ---
 
@@ -281,11 +200,14 @@ For complete database schema, see [DATABASE.md](../docs/DATABASE.md)
 # Install dependencies
 npm install
 
-# Start development server
+# Start the server
 npm run start
 
-# Start with watch mode
+# Start in watch mode
 npm run start:dev
+
+# Seed the database manually
+npm run seed
 
 # Build for production
 npm run build
@@ -305,21 +227,22 @@ npm run lint
 ## 📚 Related Documentation
 
 ### Backend Documentation
-- [**API Documentation**](../docs/API.md) — Complete REST API reference
-- [**Authentication**](../docs/AUTH.md) — Security and authorization details
-- [**Database Schema**](../docs/DATABASE.md) — Data models and relationships
+- [**API Reference**](../docs/API.md) — Every endpoint and its rules
+- [**Authentication and Authorization**](../docs/AUTH.md) — Login, tokens, and roles
+- [**Database Design**](../docs/DATABASE.md) — Collections, schemas, and indexes
 - [**WebSocket Events**](../docs/WEBSOCKET.md) — Real-time event specifications
-- [**Setup Guide**](../docs/SETUP.md) — Development environment setup
-- [**Dependencies**](../docs/DEPENDENCIES.md) — Package dependencies and usage
-- [**Operations**](../docs/OPERATIONS.md) — Deployment and maintenance
-- [**Architecture**](../docs/ARCHITECTURE.md) — System design patterns
+- [**Backend Setup**](../docs/SETUP.md) — Local development environment
+- [**Database Seeding**](../docs/SEED.md) — Initial data and manual seeding
+- [**Backend Dependencies**](../docs/DEPENDENCIES.md) — Why each package is used
+- [**Operations Runbook**](../docs/OPERATIONS.md) — Deployment and maintenance
+- [**System Architecture**](../docs/ARCHITECTURE.md) — Module boundaries and design patterns
 
 ### System Documentation (repository root)
-- [**System Architecture**](../../docs/README.md) — High-level system design
+- [**System Documentation**](../../docs/README.md) — Documentation shared by the frontend and backend
 - [**Color System**](../../docs/color-system.md) — Design tokens and theming
-- [**i18n Conventions**](../../docs/architecture/i18n-naming.md) — Translation standards
-- [**Page Function Description**](../../docs/page-function-description/page-function-description.md) — Page functionality overview
+- [**i18n Naming Conventions**](../../docs/architecture/i18n-naming.md) — How translation keys are named
+- [**Feature Guide**](../../docs/page-function-description/page-function-description.md) — What each page does
 
 ### Frontend Documentation
-- [**Frontend overview**](../../frontend/README.md) — Client applications index
+- [**Frontend Overview**](../../frontend/README.md) — Index of frontend apps
 - [**Frontend Setup**](../../frontend/docs/SETUP.md) — Frontend development setup

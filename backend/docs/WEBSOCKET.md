@@ -1,20 +1,20 @@
-# WebSocket Event Contract
+# WebSocket Events
 
 **English** | [繁體中文](./WEBSOCKET.zh-TW.md)
 
-Backend realtime messaging is implemented with Socket.IO (`@nestjs/websockets`).
+The backend sends real-time events over Socket.IO (`@nestjs/websockets`).
 
 ---
 
-## Connection Profile
+## Connection Details
 
 | Key | Value |
 |---|---|
 | Namespace | `/events` |
 | Transport | Socket.IO |
 | CORS | `origin: true` |
-| Auth | none (broadcast channel) |
-| Direction | server -> client only |
+| Auth | None (broadcast channel) |
+| Direction | Server → client only |
 
 Client example:
 
@@ -27,40 +27,40 @@ socket.on('connect', () => console.log(socket.id));
 
 ---
 
-## Emission Architecture
+## How Events Are Sent
 
-Two emission entry points:
+Events are sent from two places:
 
-1. `EventsService.emit(...)` (used by menu/users services)
-2. `EventsGateway.emit(...)` (used directly by orders/tables/messages/service-calls services)
+1. `EventsService.emit(...)` (used by the menu and users services)
+2. `EventsGateway.emit(...)` (used directly by the orders, tables, messages, and service-calls services)
 
-Both end at:
+Both end up calling:
 
 ```text
 server.emit(eventName, payload)
 ```
 
-No room segmentation is currently implemented.
+Events aren't split into rooms yet.
 
 ---
 
-## Event Catalog
+## Events
 
 ### Order
 | Event | Payload | Trigger |
 |---|---|---|
 | `order:created` | full order object | order created |
-| `order:served` | full order object | order moved to served |
+| `order:served` | full order object | order served |
 | `order:completed` | full order object | order completed |
 | `order:cancelled` | full order object | order cancelled |
 
 ### Table
 | Event | Payload | Trigger |
 |---|---|---|
-| `table:activated` | `{ tableNumber }` | table activated |
+| `table:activated` | `{ tableNumber }` | table opened |
 | `table:checkoutStarted` | `{ tableNumber }` | checkout started |
 | `table:checkoutCompleted` | `{ tableNumber }` | checkout completed |
-| `table:forceReset` | `{ tableNumber }` | table force-reset |
+| `table:forceReset` | `{ tableNumber }` | table force reset |
 
 ### Menu
 | Event | Payload | Trigger |
@@ -80,21 +80,21 @@ No room segmentation is currently implemented.
 |---|---|---|
 | `newMessage` | full message object | message created |
 | `messageUpdated` | full message object | message edited |
-| `messagePinned` | full message object | pin/unpin |
+| `messagePinned` | full message object | message pinned or unpinned |
 | `messageDeleted` | `{ id }` | message deleted |
 | `allMessagesDeleted` | `{}` | all messages deleted |
 
 ### Service Call
 | Event | Payload | Trigger |
 |---|---|---|
-| `serviceCall` | full service call object | service call created/upserted |
+| `serviceCall` | full service call object | service call created or updated |
 | `serviceCallHandled` | full service call object | service call handled |
 
 ---
 
 ## Client Integration Guidelines
 
-1. Use idempotent client handlers because reconnects can replay state transitions.
-2. Treat payload shape as versioned contract; breaking changes require coordinated release notes.
-3. For dashboard-style UIs, combine event subscription with periodic API reconciliation.
-4. Add defensive handling for unknown events to support forward compatibility.
+1. Events sent while a client is disconnected are not replayed, so refetch state from the API after reconnecting.
+2. Treat payload shapes as a versioned contract, and announce breaking changes in the release notes.
+3. For dashboards, combine event subscriptions with periodic API refreshes.
+4. Ignore unknown events safely, so new events don't break older clients.

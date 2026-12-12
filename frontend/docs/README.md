@@ -1,28 +1,28 @@
-# Frontend documentation (repository `frontend/docs`)
+# Frontend Documentation
 
 **English** | [繁體中文](./README.zh-TW.md)
 
 ## Scope
 
-This directory is a **hub under `frontend/`**: it holds the **default client’s** shared setup and dependency notes (`SETUP` / `DEPENDENCIES` today target **`angular-app/`**). It does **not** replace per-framework documentation inside each app.
+This folder holds the setup and dependency docs shared across **`frontend/`**. `SETUP` and `DEPENDENCIES` currently cover **`angular-app/`**; framework-specific docs stay inside each app.
 
-When you add **`react-app/`**, **`vue-app/`**, etc.: add **`README.md`** and, if needed, **`docs/`** inside that folder for framework-specific build, routing, and testing. Then link it from here and from **[`../README.md`](../README.md)**. Product-wide or design-wide rules stay in the repository root **`docs/`** (colors, i18n key naming, page descriptions).
+When you add **`react-app/`**, **`vue-app/`**, or similar, give that folder its own **`README.md`**, plus a **`docs/`** folder if it needs framework-specific notes on building, routing, or testing. Then link it from here and from **[`../README.md`](../README.md)**. Rules for the whole product, such as colors, i18n key naming, and the feature guide, stay in the repository root **`docs/`**.
 
 ---
 
 ## Index
 
-### Getting started
-- [**Setup**](./SETUP.md) — Local development, commands, troubleshooting
-- [**Dependencies**](./DEPENDENCIES.md) — npm packages and rationale (`angular-app/package.json`)
+### Getting Started
+- [**Frontend Setup**](./SETUP.md) — Local development, commands, and troubleshooting
+- [**Frontend Dependencies**](./DEPENDENCIES.md) — What each npm package is for
 
-### App-specific (Angular)
-- [**Angular app overview**](../angular-app/README.md)
-- [**i18n (ngx-translate)**](../angular-app/docs/I18N.md) — Implementation in Angular only
+### App-Specific (Angular)
+- [**Angular App**](../angular-app/README.md) — Overview and quick start
+- [**i18n Setup Guide**](../angular-app/docs/I18N.md) — How the Angular app loads translations
 
 ---
 
-## Related (repository root)
+## Related Documentation (repository root)
 
-- [System documentation](../../docs/README.md)
-- [i18n key naming](../../docs/architecture/i18n-naming.md)
+- [System Documentation](../../docs/README.md)
+- [i18n Naming Conventions](../../docs/architecture/i18n-naming.md)

@@ -1,8 +1,8 @@
-# Frontend (client applications)
+# Frontend Overview
 
 **English** | [繁體中文](./README.zh-TW.md)
 
-This folder hosts customer-facing and staff-facing web clients. The active implementation is **`angular-app/`** (Angular). Additional apps (for example React) can be added as siblings later.
+This folder holds the web apps for guests and staff. The current app is **`angular-app/`** (Angular); other apps, such as a React version, can sit next to it later.
 
 ---
 
@@ -10,13 +10,13 @@ This folder hosts customer-facing and staff-facing web clients. The active imple
 
 | Location | Contents |
 |----------|----------|
-| [`docs/`](./docs/README.md) | Hub + default client setup/deps (today: `angular-app/`); link new apps here when added |
-| [`angular-app/docs/`](./angular-app/docs/README.md) | Angular-specific guides (e.g. i18n implementation) |
+| [`docs/`](./docs/README.md) | Shared setup and dependency docs (currently for `angular-app/`); link new apps here |
+| [`angular-app/docs/`](./angular-app/docs/README.md) | Angular-specific guides, such as the i18n setup |
 | [`angular-app/README.md`](./angular-app/README.md) | Angular app overview and quick start |
 
 ---
 
-## Quick start (Angular)
+## Quick Start (Angular)
 
 ```bash
 cd angular-app

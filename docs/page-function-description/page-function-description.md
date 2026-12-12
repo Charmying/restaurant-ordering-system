@@ -1,167 +1,167 @@
-# Page Function Description
+# Feature Guide
 
 **English** | [繁體中文](./page-function-description.zh-TW.md)
 
-This document provides a brief introduction to the functionality of each page.
+A quick look at what each page does.
 
 ---
 
-## Theme Toggle Button
+## Theme Toggle
 
-The theme toggle button in the top right corner allows switching between light and dark modes.
+The button in the top-right corner switches between light and dark mode.
 
 <p align="center">
-    <img src="../../Image/en/000.png">
+    <img src="../../Image/en/000.png" alt="Theme toggle button in the top-right corner">
     <br />
-    Dark mode is the default. Click to switch to light mode.
+    On the first visit, the theme follows your system setting. Click to switch.
 </p>
 
 ---
 
-## Dashboard - Login Page
+## Dashboard - Login
 
 <p align="center">
-    <img src="../../Image/en/001.png">
+    <img src="../../Image/en/001.png" alt="Dashboard login page">
     <br />
-    Enter your username and password to log in to the admin dashboard.
+    Staff sign in with a username and password.
 </p>
 
 ---
 
-## Dashboard - Table Management Page
+## Dashboard - Table Management
 
 <p align="center">
-    <img src="../../Image/en/002.png">
+    <img src="../../Image/en/002.png" alt="Table management page">
     <br />
-    Manage the status of each table.
+    See every table's status, open a table to get its QR code, and handle checkout.
 </p>
 
 ---
 
-## Dashboard - Order Management Page
+## Dashboard - Order Management
 
 <p align="center">
-    <img src="../../Image/en/003.png">
+    <img src="../../Image/en/003.png" alt="Order management page">
     <br />
-    Manage orders for each table.
+    Track pending and served orders, and mark orders as served.
 </p>
 
 ---
 
-## Dashboard - Menu Management Page
+## Dashboard - Menu Management
 
 <p align="center">
-    <img src="../../Image/en/004.png">
+    <img src="../../Image/en/004.png" alt="Menu management page">
     <br />
-    Add, edit, and delete menu items.
+    Add, edit, and delete menu items, including photos and custom options.
 </p>
 
 ---
 
-## Dashboard - Category Management Page
+## Dashboard - Category Management
 
 <p align="center">
-    <img src="../../Image/en/005.png">
+    <img src="../../Image/en/005.png" alt="Category management page">
     <br />
-    Categorize menu items and customize category ordering.
+    Drag categories to set the order guests see them in.
 </p>
 
 ---
 
-## Dashboard - Store Information Page
+## Dashboard - Store Information
 
 <p align="center">
-    <img src="../../Image/en/006.png">
+    <img src="../../Image/en/006.png" alt="Store information page">
     <br />
-    Manage store information displayed on the ordering page.
+    Manage the store details shown on the ordering page.
 </p>
 
 ---
 
-## Dashboard - Message Board Page
+## Dashboard - Message Board
 
 <p align="center">
-    <img src="../../Image/en/007.png">
+    <img src="../../Image/en/007.png" alt="Message board page">
     <br />
-    Message board for communication between accounts.
+    Staff leave messages for each other, and managers can pin announcements.
 </p>
 
 ---
 
-## Dashboard - Business Reports Page
+## Dashboard - Business Reports
 
 <p align="center">
-    <img src="../../Image/en/008.png">
+    <img src="../../Image/en/008.png" alt="Business reports page">
     <br />
-    View order quantities and amounts by time period. Only accessible to super admins and admins.
+    Order counts, revenue, and best sellers for any date range. Only managers and the super admin can see this page.
 </p>
 
 ---
 
-## Dashboard - User Management Page
+## Dashboard - User Management
 
 <p align="center">
-    <img src="../../Image/en/009.png">
+    <img src="../../Image/en/009.png" alt="User management page">
     <br />
-    Change user passwords. Only super admins and admins can add new users.
+    Employees and managers can change their own passwords. Managers and the super admin can also add and remove accounts.
 </p>
 
 ---
 
-## Dashboard - Service Calls Button
+## Dashboard - Service Calls
 
 <p align="center">
-    <img src="../../Image/en/010.png">
+    <img src="../../Image/en/010.png" alt="Service call notifications">
     <br />
-    View which table numbers require service.
+    See which tables have called for service, and resolve each call.
 </p>
 
 ---
 
-## Ordering Page - Menu Page
+## Ordering - Menu
 
 <p align="center">
-    <img src="../../Image/en/011.png">
+    <img src="../../Image/en/011.png" alt="Guest menu page">
     <br />
-    Browse and order from the menu.
+    Guests browse the menu by category and add items to their cart.
 </p>
 
 ---
 
-## Ordering Page - Meal Selection Pop-up
+## Ordering - Item Options
 
 <p align="center">
-    <img src="../../Image/en/012.png">
+    <img src="../../Image/en/012.png" alt="Item options pop-up">
     <br />
-    Select meal options and details.
+    Choose options, set the quantity, and add a note.
 </p>
 
 ---
 
-## Ordering Page - Cart Page
+## Ordering - Cart
 
 <p align="center">
-    <img src="../../Image/en/013.png">
+    <img src="../../Image/en/013.png" alt="Shopping cart">
     <br />
-    Review items in your cart before submitting.
+    Review the cart, change quantities, or remove items.
 </p>
 
 ---
 
-## Ordering Page - Confirm Page
+## Ordering - Review Order
 
 <p align="center">
-    <img src="../../Image/en/014.png">
+    <img src="../../Image/en/014.png" alt="Order review page">
     <br />
-    Confirm your order before submission.
+    Check the order one last time, then submit it.
 </p>
 
 ---
 
-## Ordering Page - Result Page
+## Ordering - Result
 
 <p align="center">
-    <img src="../../Image/en/015.png">
+    <img src="../../Image/en/015.png" alt="Order result page">
     <br />
-    Display order submission result.
+    Shows whether the order went through.
 </p>

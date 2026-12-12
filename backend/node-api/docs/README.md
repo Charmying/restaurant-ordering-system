@@ -1,4 +1,6 @@
-# Documentation location
+# Documentation Has Moved
+
+**English** | [繁體中文](./README.zh-TW.md)
 
 Engineering documentation for this NestJS service has moved to **[`../../docs/README.md`](../../docs/README.md)** (repository folder **`backend/docs/`**).
 

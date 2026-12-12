@@ -2,21 +2,21 @@
 
 [English](./ARCHITECTURE.md) | **繁體中文**
 
-本文件定義預期在各功能間保持穩定的後端架構決策。
+本文件記錄所有功能共同遵循的後端架構決策。
 
 ---
 
-## 技術概況
+## 技術選擇
 
 | 層級 | 選擇 | 原因 |
 |---|---|------|
-| 框架 | NestJS 11 (Express 適配器) | 強模組邊界、DI、guard/filter/interceptor 模型 |
-| 語言 | TypeScript 5 | DTO 與服務的型別安全契約 |
-| 持久化 | MongoDB + Mongoose | 菜單/訂單工作流程的彈性文件模型 |
-| 認證 | JWT (access + refresh) + Passport | 無狀態 access token 搭配 refresh 輪替 |
-| 即時 | Socket.IO via Nest WebSocket gateway | 操作簡單的廣播事件模型 |
-| 驗證 | Joi + class-validator | 啟動配置安全 + 請求邊界驗證 |
-| API 文件 | Swagger/OpenAPI | 生成的契約搭配互動式 UI |
+| 框架 | NestJS 11（Express adapter） | 清楚的模組界線、DI，以及 guard/filter/interceptor 模型 |
+| 語言 | TypeScript 5 | DTO 與服務都有型別檢查 |
+| 資料庫 | MongoDB + Mongoose | 彈性的文件模型，適合菜單與訂單資料 |
+| 認證 | JWT（access + refresh） + Passport | 無狀態 access token 搭配 refresh token 輪替 |
+| 即時 | Socket.IO（透過 Nest WebSocket gateway） | 簡單、易於維運的廣播模型 |
+| 驗證 | Joi + class-validator | 啟動時驗證設定，並驗證每個請求 |
+| API 文件 | Swagger/OpenAPI | 自動產生的規格與互動式 UI |
 
 ---
 
@@ -29,36 +29,36 @@ src/
     main.ts                  # bootstrap、全域 middleware/pipes、swagger、CORS
     app.module.ts            # 模組組合 + 全域 providers
     common/                  # decorators、guards、filters、interceptors、policies
-    config/                  # 環境變數架構驗證
+    config/                  # 環境變數驗證
     modules/                 # 功能模組
-    seed/                    # 啟動與手動種子流程
+    seed/                    # 初始資料（啟動時與手動執行）
 ```
 
-功能模組使用可預測的佈局：
+每個功能模組都採用相同的結構：
 
 ```text
 <feature>/
-    dto/                     # 請求契約與驗證規則
+    dto/                     # 請求格式與驗證規則
     enums/                   # 領域列舉
     schemas/                 # mongoose schemas 與索引
-    <feature>.controller.ts  # 傳輸層
+    <feature>.controller.ts  # HTTP 層
     <feature>.service.ts     # 業務邏輯
-    <feature>.module.ts      # 依賴連接
+    <feature>.module.ts      # 依賴注入設定
 ```
 
 ---
 
-## 執行時管線
+## 請求處理流程
 
-請求流程 (HTTP)：
+請求流程（HTTP）：
 
 ```text
 HTTP request
     -> Helmet middleware
     -> CORS policy
-    -> ValidationPipe
     -> JwtAuthGuard (除非 @Public)
     -> RolesGuard (當 @Roles metadata 存在時)
+    -> ValidationPipe (whitelist + forbidNonWhitelisted + transform)
     -> Controller
     -> Service
     -> TransformInterceptor
@@ -75,7 +75,7 @@ HTTP request
 
 ---
 
-## API 封裝契約
+## API 回應封裝
 
 ### 成功
 ```json
@@ -105,46 +105,46 @@ HTTP request
 
 | Provider Token | 實作 | 目的 |
 |---|---|------|
-| `APP_GUARD` | `JwtAuthGuard` | 預設認證 |
+| `APP_GUARD` | `JwtAuthGuard` | 預設需要認證 |
 | `APP_GUARD` | `RolesGuard` | 角色階層授權 |
-| `APP_FILTER` | `AllExceptionsFilter` | 穩定的錯誤回應模型 |
-| `APP_INTERCEPTOR` | `TransformInterceptor` | 穩定的成功回應模型 |
+| `APP_FILTER` | `AllExceptionsFilter` | 統一的錯誤回應格式 |
+| `APP_INTERCEPTOR` | `TransformInterceptor` | 統一的成功回應格式 |
 
 ---
 
-## 跨領域規則
+## 全域規則
 
-- 所有端點都以 `/api` 為前綴
+- 所有端點都以 `/api` 為前綴（`main.ts`）
 - 公開路由必須明確標記 `@Public()`
 - 角色需求必須使用 `@Roles(...)` 或 `@ManagerOnly()`
-- 輸入邊界強制使用 DTO 驗證
-- 業務邏輯保留在服務類別
+- 所有輸入都必須經過 DTO 驗證
+- 業務邏輯放在 service 類別，controller 保持精簡
 
 ---
 
-## 即時模型
+## 即時通訊模型
 
 - 命名空間：`/events`
-- 模式：僅伺服器廣播 (`server.emit`)
-- 當前設計中無客戶端到伺服器的事件命令 API
+- 模式：僅伺服器廣播（`server.emit`）
+- 目前用戶端無法傳送事件給伺服器
 
-完整事件目錄請參閱 `websocket.zh-TW.md`。
-
----
-
-## 配置邊界
-
-- 環境變數在應用程式啟動前驗證
-- 缺少必要變數在啟動時快速失敗
-- CORS origin 列表從 `FRONTEND_URL` 衍生
+完整事件清單請參閱 [WEBSOCKET.zh-TW.md](./WEBSOCKET.zh-TW.md)。
 
 ---
 
-## 文件不變性
+## 設定
 
-如果以下任何項目變更，必須在同一 PR 中更新本文件：
+- 應用程式啟動前會先驗證環境變數
+- 缺少必要變數時，應用程式會在啟動時直接停止
+- CORS 允許清單來自 `FRONTEND_URL`（以逗號分隔並去除前後空白），再加上 `http://localhost:4200`
 
-1. 全域 middleware/guards/filter/interceptor 行為
-2. API 封裝形狀
+---
+
+## 維護本文件
+
+以下任一項目變更時，請在同一個 PR 更新本文件：
+
+1. 全域 middleware、guard、filter 或 interceptor 的行為
+2. API 回應封裝格式
 3. 模組層級邊界
 4. 即時通訊模式

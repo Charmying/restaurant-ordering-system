@@ -1,25 +1,25 @@
-# Angular app documentation
+# Angular App Documentation
 
 **English** | [繁體中文](./README.zh-TW.md)
 
-Guides **specific to the Angular implementation** under `frontend/angular-app/`. Repository-wide frontend setup (install paths, shared notes) lives in **[`../docs/`](../docs/README.md)**.
+Guides **specific to the Angular implementation** under `frontend/angular-app/`. Repository-wide frontend setup (install paths, shared notes) lives in **[`frontend/docs/`](../../docs/README.md)**.
 
 ---
 
 ## Index
 
-### Getting started (run from `angular-app/`)
+### Getting Started (run from `angular-app/`)
 
-- [**Repository frontend setup**](../docs/SETUP.md) — `cd angular-app`, npm, ports, troubleshooting
-- [**Dependencies**](../docs/DEPENDENCIES.md) — packages from `package.json`
+- [**Frontend Setup**](../../docs/SETUP.md) — Local development, commands, and troubleshooting
+- [**Frontend Dependencies**](../../docs/DEPENDENCIES.md) — What each npm package is for
 
-### Angular-only
+### Angular-Specific
 
-- [**Internationalization (ngx-translate)**](./I18N.md) — loader, keys, file layout
+- [**i18n Setup Guide**](./I18N.md) — Loader, keys, and file layout
 
 ---
 
-## Related
+## Related Documentation
 
-- [Angular app README](../README.md)
-- [i18n naming (repo)](../../../docs/architecture/i18n-naming.md)
+- [Angular App](../README.md)
+- [i18n Naming Conventions](../../../docs/architecture/i18n-naming.md)

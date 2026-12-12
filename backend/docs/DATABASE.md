@@ -3,7 +3,7 @@
 **English** | [繁體中文](./DATABASE.zh-TW.md)
 
 The backend uses MongoDB with Mongoose schemas under `src/modules/**/schemas`.
-All schemas currently enable `timestamps: true`.
+All schemas enable `timestamps: true`.
 
 ---
 
@@ -13,23 +13,23 @@ All schemas currently enable `timestamps: true`.
 |---|---|
 | `users` | Staff accounts and auth state |
 | `orders` | Customer orders and lifecycle status |
-| `menuitems` | Menu configuration |
+| `menuitems` | Menu items |
 | `tables` | Table session and checkout state |
-| `messages` | Internal team board |
-| `servicecalls` | Customer support calls |
-| `storeinfos` | Store metadata |
-| `categoryorders` | Canonical category ordering |
+| `messages` | Staff message board |
+| `servicecalls` | Guests calling staff to the table |
+| `storeinfos` | Store details |
+| `categoryorders` | Category order |
 
 ---
 
-## Schema Contracts
+## Schemas
 
 ### User
-- `username` unique, trimmed, min 2 max 50
-- `password` min 6, `select: false`
+- `username` unique, trimmed, 2–50 characters
+- `password` at least 6 characters, `select: false`
 - `role` enum (`employee`, `manager`, `superadmin`), default `employee`
 - `refreshToken` optional, `select: false`
-- pre-save hook re-hashes password when modified
+- a pre-save hook hashes the password whenever it changes
 - `toJSON` strips `password`, `refreshToken`, `__v`
 - index: `{ role: 1 }`
 
@@ -73,17 +73,17 @@ Order item subdocument (`_id: false`):
 - fields: `tableNumber`, `status` (`pending|handled`), `handledAt`
 - indexes:
     - `{ status: 1, createdAt: 1 }`
-    - unique partial `{ tableNumber: 1, status: 1 }` where `status = pending`
+    - partial unique index `{ tableNumber: 1, status: 1 }` where `status = pending`
 
 ### StoreInfo
 - fields: `label`, `value`, `order`, `isStoreName`, `isDeletable`
 - indexes:
     - `{ order: 1 }`
-    - unique partial `{ isStoreName: 1 }` where `isStoreName = true`
+    - partial unique index `{ isStoreName: 1 }` where `isStoreName = true`
 
 ### CategoryOrder
 - field: `categories: string[]`
-- treated as singleton via `findOneAndUpdate(..., { upsert: true })`
+- kept as a single document via `findOneAndUpdate(..., { upsert: true })`
 
 ---
 
@@ -107,7 +107,7 @@ pending -> served -> completed
 
 ## Design Notes
 
-1. `Order.items` stores snapshots (`name`, `price`) to preserve historical accuracy when menu changes later.
-2. Table session token isolates concurrent table sessions and prevents stale client ordering.
-3. Unique partial indexes enforce business invariants at database level (single store name, single pending service call per table).
-4. Authorization constraints remain in service layer; schema focuses on structural and index-level integrity.
+1. `Order.items` stores snapshots (`name`, `price`) so past orders stay accurate when the menu changes.
+2. Each table session gets a new token, so guests from an earlier session can't keep ordering.
+3. Partial unique indexes enforce business rules in the database: one store name, and one pending service call per table.
+4. Authorization rules stay in the service layer; schemas handle only structure and index-level integrity.

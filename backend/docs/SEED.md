@@ -2,7 +2,7 @@
 
 **English** | [繁體中文](./SEED.zh-TW.md)
 
-Seeding is implemented in `src/seed/seed.service.ts` and runs in two modes:
+Seeding lives in `src/seed/seed.service.ts` and runs in two ways:
 
 1. Automatically on app startup (`OnModuleInit`)
 2. Manually via `npm run seed`
@@ -22,26 +22,27 @@ Seeding is implemented in `src/seed/seed.service.ts` and runs in two modes:
 ## Step Details
 
 ### Tables
-- Inserts 10 tables (`tableNumber` 1-10, status `available`)
-- Runs only when `tables` collection is empty
+- Inserts 10 tables (`tableNumber` 1–10, status `available`)
+- Runs only when the `tables` collection is empty
 
 ### Superadmin
-- Uses env values:
+- Uses these environment variables:
     - `SUPERADMIN_USERNAME` (default `Charmy`)
     - `SUPERADMIN_PASSWORD` (default `Charmying`)
     - `RESET_SUPERADMIN` (default `false`)
 - Behavior:
-    - no superadmin -> create one
-    - superadmin exists + `RESET_SUPERADMIN=true` -> reset credentials
-    - superadmin exists + `RESET_SUPERADMIN=false` -> skip
+    - no superadmin → creates one
+    - superadmin exists and `RESET_SUPERADMIN=true` → resets its credentials
+    - superadmin exists and `RESET_SUPERADMIN=false` → skips
 
 ### Store Name
-- Ensures one default record exists:
-    - `label: 店名`
-    - `value: 餐廳點餐系統`
+- Makes sure a default record exists:
+    - `label: { zh: '店名', en: 'Store Name' }`
+    - `value: { zh: '餐廳點餐系統', en: 'Restaurant Ordering System' }`
+    - `order: 0`
     - `isStoreName: true`
     - `isDeletable: false`
-- Skips when an existing `isStoreName: true` record exists
+- Skips if a record with `isStoreName: true` already exists
 
 ---
 
@@ -51,16 +52,16 @@ Seeding is implemented in `src/seed/seed.service.ts` and runs in two modes:
 npm run seed
 ```
 
-Runner behavior:
+What the runner does:
 
-1. create application context
-2. invoke `seedService.seed()`
-3. close context and exit
+1. creates an application context
+2. calls `seedService.seed()`
+3. closes the context and exits
 
 ---
 
 ## Safety Notes
 
-1. Seeding is idempotent for tables and store-name baseline.
-2. Superadmin reset is controlled by explicit env flag.
-3. For production, avoid weak default credentials; always override username/password in secure env.
+1. Seeding the tables and the store name is idempotent.
+2. Resetting the superadmin requires an explicit environment variable.
+3. In production, don't use the weak defaults; always set your own username and password in a secure environment.

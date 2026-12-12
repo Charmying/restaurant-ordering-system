@@ -2,16 +2,16 @@
 
 **English** | [繁體中文](./AUTH.zh-TW.md)
 
-The backend uses dual JWT tokens (access + refresh) and role hierarchy authorization.
+The backend uses two JWTs (an access token and a refresh token) and a role hierarchy for authorization.
 
 ---
 
 ## Design Goals
 
 1. Keep request authentication stateless (access token).
-2. Allow long-lived sessions with token rotation (refresh token).
-3. Apply deny-by-default API access with explicit public routes.
-4. Enforce role rules centrally via guard + policy logic.
+2. Support long sessions with refresh token rotation.
+3. Deny API access by default; public routes must opt in.
+4. Enforce role rules in one place, through guards and a policy.
 
 ---
 
@@ -20,29 +20,29 @@ The backend uses dual JWT tokens (access + refresh) and role hierarchy authoriza
 ### Login
 `POST /api/auth/login`
 
-- Validates username/password.
-- Compares password against bcrypt hash (12 rounds).
-- Issues access + refresh tokens.
-- Persists refresh token on user record.
+- Validates the username and password.
+- Checks the password against its bcrypt hash (12 rounds).
+- Issues an access token and a refresh token.
+- Saves the refresh token on the user record.
 
 ### Refresh
 `POST /api/auth/refresh`
 
-- Verifies refresh token signature.
-- Finds user and validates token against stored refresh token.
+- Verifies the refresh token's signature.
+- Finds the user and checks the token against the stored one.
 - Rotates both access and refresh tokens.
-- Replaces persisted refresh token.
+- Replaces the stored refresh token.
 
 ### Authenticated Request
-- `JwtAuthGuard` validates access token.
-- `JwtStrategy` validates user existence.
-- `RolesGuard` enforces role metadata when present.
+- `JwtAuthGuard` validates the access token.
+- `JwtStrategy` checks that the user still exists.
+- `RolesGuard` checks the route's required roles, if any.
 
 ### Logout
 `POST /api/auth/logout`
 
-- Clears stored refresh token.
-- Existing access token remains valid until expiry.
+- Clears the stored refresh token.
+- An issued access token stays valid until it expires.
 
 ---
 
@@ -53,11 +53,11 @@ The backend uses dual JWT tokens (access + refresh) and role hierarchy authoriza
 | Access | `JWT_ACCESS_SECRET` | `JWT_ACCESS_EXPIRES_IN` | `24h` |
 | Refresh | `JWT_REFRESH_SECRET` | `JWT_REFRESH_EXPIRES_IN` | `30d` |
 
-Secrets must be at least 32 chars by env validation schema.
+Environment validation requires each secret to be at least 32 characters.
 
 ---
 
-## JWT Payload Contract
+## JWT Payload
 
 ```typescript
 interface JwtPayload {
@@ -89,26 +89,26 @@ hasSufficientRole(userRole, requiredRole)
 ## Guard Behavior
 
 ### `JwtAuthGuard` (global)
-- Applies to all routes unless `@Public()`.
-- Reads bearer token from `Authorization` header.
+- Applies to every route not marked `@Public()`.
+- Reads the bearer token from the `Authorization` header.
 
 ### `RolesGuard` (global)
-- Executes after auth guard.
-- If no `@Roles(...)` metadata exists, passes.
-- If roles are defined, user must satisfy at least one required role after hierarchy expansion.
+- Runs after the auth guard.
+- Passes when the route has no `@Roles(...)` metadata.
+- Otherwise, the user's role, or a role it outranks, must match at least one required role.
 
 ---
 
 ## Decorators
 
-- `@Public()` - bypasses JWT guard
-- `@Roles(...roles)` - route-level authorization requirement
-- `@ManagerOnly()` - shorthand for `@Roles(manager)`
-- `@CurrentUser(field?)` - extracts payload or payload field
+- `@Public()` — skips the JWT guard
+- `@Roles(...roles)` — the roles a route requires
+- `@ManagerOnly()` — shorthand for `@Roles(manager)`
+- `@CurrentUser(field?)` — reads the JWT payload or one of its fields
 
 ---
 
-## Security Controls In Place
+## Security Controls
 
 | Control | Implementation |
 |---|---|
@@ -117,14 +117,14 @@ hasSufficientRole(userRole, requiredRole)
 | Output sanitization | user schema `toJSON` removes sensitive fields |
 | Refresh invalidation | stored refresh token removed on logout |
 | Refresh rotation | refresh endpoint issues and stores a new refresh token |
-| HTTP headers hardening | Helmet middleware |
+| HTTP header hardening | Helmet middleware |
 | CORS | origin allowlist derived from config |
 
 ---
 
 ## Operational Recommendations
 
-1. Use short access token lifetime in production.
-2. Use strong random secrets from a secret manager.
-3. Rotate JWT secrets through planned maintenance windows.
-4. Monitor spikes of 401/403 as potential auth attack signals.
+1. Use a short access token lifetime in production.
+2. Store strong random secrets in a secrets manager.
+3. Rotate JWT secrets during planned maintenance windows.
+4. Watch for spikes in 401/403 responses; they can signal an attack.
