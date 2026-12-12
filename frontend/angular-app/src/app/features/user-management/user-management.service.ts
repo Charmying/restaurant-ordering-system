@@ -1,6 +1,6 @@
 import { Injectable, signal, computed, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { ChangePasswordForm, UserForm, UserItem, UserManagementState, UserRole } from './user-management.types';
+import { ChangePasswordForm, UserForm, UserItem, UserManagementState } from './user-management.types';
 import { UserManagementPresenter } from './user-management.presenter';
 import { ApiService } from '../../core/services/api.service';
 
@@ -89,10 +89,6 @@ export class UserManagementService {
 
   clearActionError(): void {
     this.actionError.set(null);
-  }
-
-  getRoleName(role: UserRole): string {
-    return UserManagementPresenter.getRoleName(role);
   }
 
   sortUsers(users: UserItem[], currentUserId?: string): UserItem[] {

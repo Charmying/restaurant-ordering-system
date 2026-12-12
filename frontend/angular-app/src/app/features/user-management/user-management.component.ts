@@ -78,10 +78,6 @@ export class UserManagementComponent {
 
   /* ========================= UI Presenters ========================= */
 
-  getRoleName(role: UserRole): string {
-    return this.userService.getRoleName(role);
-  }
-
   getRoleClasses(role: UserRole): string {
     const roleStyles: Record<UserRole, string> = {
       employee: 'bg-[rgb(var(--info-bg))] text-[rgb(var(--info-text))]',

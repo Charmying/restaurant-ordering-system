@@ -111,7 +111,7 @@
               }
             </div>
             <span class="inline-block mt-2 px-3 py-1 rounded-full text-sm font-medium" [class]="getRoleClasses(user.role)">
-              {{ getRoleName(user.role) }}
+              {{ 'features.userManagement.roles.' + user.role | translate }}
             </span>
           </div>
           @if (canEditUsername(user) || canChangePassword(user) || canDeleteUser(user)) {
@@ -189,7 +189,7 @@
               [(ngModel)]="userForm.role">
               @for (role of availableRoles; track role) {
                 <option [value]="role">
-                  {{ getRoleName(role) }}
+                  {{ 'features.userManagement.roles.' + role | translate }}
                 </option>
               }
             </select>

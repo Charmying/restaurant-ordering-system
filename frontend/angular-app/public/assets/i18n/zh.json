@@ -17,14 +17,14 @@
     "note": "備註",
     "notification": "通知",
     "ok": "確定",
-    "error": "操作失敗，請稍後再試",
+    "error": "操作失敗，請稍後再試。",
     "requiredField": "必填欄位",
     "languageSelection": "語言選擇",
     "close": "關閉",
     "remove": "移除",
     "back": "返回",
-    "loadError": "載入資料失敗，請稍後再試",
-    "actionError": "操作失敗，請稍後再試",
+    "loadError": "載入資料失敗，請稍後再試。",
+    "actionError": "操作失敗，請稍後再試。",
     "retry": "重試",
     "copied": "已複製！",
     "copyFailed": "複製失敗"
@@ -48,7 +48,7 @@
         },
         "admin": {
           "title": "管理後台",
-          "description": "管理菜單與訂單系統"
+          "description": "管理菜單與訂單"
         }
       }
     },
@@ -63,19 +63,19 @@
       "total": "總計",
       "cart": "購物車",
       "emptyCart": "您的購物車是空的",
-      "emptyCartMessage": "加入一些美味的餐點開始吧",
-      "continueShopping": "繼續購物",
+      "emptyCartMessage": "挑選一些美味的餐點吧",
+      "continueShopping": "繼續點餐",
       "categories": {
         "all": "全部"
       },
       "checkout": "結帳",
       "openCart": "開啟購物車",
       "clearCart": "清空購物車",
-      "removeItem": "移除項目",
+      "removeItem": "移除餐點",
       "decreaseQuantity": "減少數量",
       "increaseQuantity": "增加數量",
       "storeInfo": "店家資訊",
-      "removeItemConfirm": "您確定要移除此項目嗎？",
+      "removeItemConfirm": "確定要移除這個餐點嗎？",
       "checkoutPage": {
         "title": "確認並送出訂單",
         "tableNumber": "桌號",
@@ -85,30 +85,30 @@
         "retry": "重試",
         "emptyCart": "購物車目前是空的，先去挑選餐點吧。",
         "needQR": {
-          "title": "尚未取得桌位驗證資訊",
-          "description": "請從桌位 QR Code 重新進入，以完成結帳。",
+          "title": "桌位尚未驗證",
+          "description": "請重新掃描桌上的 QR Code 以完成結帳。",
           "goHome": "回首頁",
-          "browseMenu": "前往菜單"
+          "browseMenu": "瀏覽菜單"
         },
         "success": {
-          "title": "訂單已成功送出",
-          "description": "廚房已收到您的訂單，請稍候餐點。祝您用餐愉快！",
+          "title": "訂單已送出",
+          "description": "廚房已收到您的訂單，請稍候。祝您用餐愉快！",
           "continueOrdering": "繼續點餐"
         },
         "errors": {
-          "submitFailed": "送出失敗，請稍後再試。",
+          "submitFailed": "訂單送出失敗，請稍後再試。",
           "checkConnection": "若問題持續發生，請確認網路連線或請現場人員協助。",
           "invalidTableOrToken": "桌號或驗證資訊無效，請重新掃描 QR Code。",
-          "validationFailed": "訂單格式驗證失敗，請檢查品項內容。",
+          "validationFailed": "訂單中有無效的餐點，請檢查購物車。",
           "onlyPendingCanBeServed": "訂單狀態已更新，請重新整理後再試。"
         }
       }
     },
     "tableManagement": {
       "title": "桌位管理",
-      "subtitle": "管理餐廳桌位狀態與結帳流程",
+      "subtitle": "管理桌位狀態與結帳",
       "stats": {
-        "total": "總桌位",
+        "total": "桌位總數",
         "available": "空桌",
         "occupied": "使用中",
         "checkout": "結帳中"
@@ -128,11 +128,11 @@
         },
         "consumption": "消費金額",
         "checkingOut": "結帳中...",
-        "settingUp": "設置中..."
+        "settingUp": "設定中..."
       },
       "qrCode": {
         "title": "桌號 {{tableNumber}} QR Code",
-        "subtitle": "顧客可掃描此 QR Code 進入點餐系統",
+        "subtitle": "顧客掃描此 QR Code 即可開始點餐",
         "copyLink": "複製連結",
         "downloadImage": "下載圖片",
         "imageAlt": "QR Code"
@@ -141,19 +141,19 @@
         "title": "桌號 {{tableNumber}} 結帳",
         "subtitle": "確認訂單明細並完成結帳",
         "noOrders": {
-          "title": "沒有訂單記錄",
+          "title": "沒有訂單",
           "description": "此桌位目前沒有任何訂單"
         },
         "completeCheckout": "完成結帳",
-        "completeCheckoutLoading": "完成結帳中...",
+        "completeCheckoutLoading": "正在完成結帳...",
         "continueOrdering": "繼續點餐",
         "orderList": "訂單列表",
         "quantity": "數量",
         "unitPrice": "單價"
       },
       "emptyState": {
-        "title": "沒有桌位資料",
-        "description": "目前沒有可用的桌位資訊"
+        "title": "沒有桌位",
+        "description": "目前沒有可顯示的桌位"
       }
     },
     "orderManagement": {
@@ -167,7 +167,7 @@
       },
       "sections": {
         "pending": "待處理訂單",
-        "served": "已處理訂單"
+        "served": "已出菜訂單"
       },
       "status": {
         "pending": "待處理",
@@ -179,7 +179,7 @@
       "waitingCheckout": "等待結帳",
       "empty": {
         "pending": "目前沒有待處理訂單",
-        "served": "目前沒有已處理訂單"
+        "served": "目前沒有已出菜訂單"
       }
     },
     "menuManagement": {
@@ -194,9 +194,9 @@
         "edit": "編輯",
         "delete": "刪除",
         "cancel": "取消",
-        "save": "完成",
-        "changeImage": "更換照片",
-        "uploadImage": "點擊上傳照片",
+        "save": "儲存",
+        "changeImage": "更換圖片",
+        "uploadImage": "點擊上傳圖片",
         "addOption": "＋ 新增選項",
         "addField": "新增欄位"
       },
@@ -216,7 +216,7 @@
         "price": "價格",
         "category": "分類",
         "description": "描述",
-        "image": "餐點照片",
+        "image": "餐點圖片",
         "required": "必選",
         "optionList": "選項列表",
         "single": "單選",
@@ -230,21 +230,21 @@
         "categoryInput": "輸入或選擇分類，按 Enter 新增",
         "optionName": "選項名稱",
         "optionPrice": "加價",
-        "fieldName": "欄位名稱 (例：尺寸)"
+        "fieldName": "欄位名稱（例：尺寸）"
       },
       "badges": {
         "customizable": "可客製化",
         "more": "類"
       },
       "emptyState": {
-        "title": "沒有餐點資料",
-        "description": "目前沒有可用的菜單資訊"
+        "title": "沒有餐點",
+        "description": "目前沒有可顯示的餐點"
       },
       "hints": {
-        "imageFormats": "支援 SVG, PNG, JPG, WebP, AVIF 等格式"
+        "imageFormats": "支援 SVG、PNG、JPG、WebP、AVIF 等格式"
       },
       "validation": {
-        "required": "請填寫完整資訊"
+        "required": "請填寫所有必填欄位"
       }
     },
     "categoryManagement": {
@@ -254,16 +254,16 @@
         "total": "分類總數"
       },
       "section": {
-        "title": "分類排序管理",
+        "title": "分類順序",
         "hint": "拖曳卡片以調整順序"
       },
       "emptyState": {
-        "title": "沒有分類資料",
-        "description": "目前沒有可用的分類資訊"
+        "title": "沒有分類",
+        "description": "目前沒有可顯示的分類"
       }
     },
     "storeInfo": {
-      "title": "店家資訊管理",
+      "title": "店家資訊",
       "subtitle": "管理店家基本資訊與對外顯示內容",
       "storeName": "店名",
       "storeNameLabel": "店名",
@@ -291,12 +291,12 @@
         "deleteMessage": "確定要刪除這個資訊嗎？"
       },
       "validation": {
-        "title": "驗證錯誤",
+        "title": "缺少標籤",
         "requiredLabel": "請填寫標籤"
       },
       "emptyState": {
         "title": "沒有店家資訊",
-        "description": "目前沒有可用的店家資訊"
+        "description": "目前沒有可顯示的店家資訊"
       }
     },
     "messageBoard": {
@@ -347,7 +347,7 @@
         "week": "本週",
         "month": "本月",
         "all": "全部",
-        "custom": "自訂日期",
+        "custom": "自訂期間",
         "start": "開始日期",
         "end": "結束日期",
         "apply": "套用"
@@ -356,7 +356,7 @@
         "totalItems": "餐點總數",
         "totalOrders": "訂單總數",
         "totalRevenue": "總營業額",
-        "avgOrderValue": "平均每單價格"
+        "avgOrderValue": "平均每單金額"
       },
       "items": {
         "title": "餐點銷售排行",
@@ -374,16 +374,16 @@
       "reset": {
         "title": "歸零營業報表",
         "description": "請輸入超級管理者密碼以確認歸零。",
-        "password": "管理者密碼",
+        "password": "超級管理者密碼",
         "placeholder": "輸入密碼"
       },
       "validation": {
-        "dateRequired": "請選擇開始和結束日期",
+        "dateRequired": "請選擇開始與結束日期",
         "invalidRange": "開始日期不能晚於結束日期",
         "resetPassword": "請輸入超級管理者密碼"
       },
       "errors": {
-        "resetFailed": "歸零失敗，請稍後再試"
+        "resetFailed": "歸零失敗，請稍後再試。"
       },
       "alert": {
         "title": "提示"
@@ -392,7 +392,7 @@
     },
     "userManagement": {
       "title": "使用者管理",
-      "subtitle": "管理帳號權限與密碼",
+      "subtitle": "管理帳號、角色與密碼",
       "stats": {
         "total": "使用者總數",
         "managers": "管理者",
@@ -406,10 +406,15 @@
         "editUsername": "修改帳號名稱",
         "changePassword": "變更密碼",
         "confirm": "確定",
-        "passwordChanged": "密碼變更成功"
+        "passwordChanged": "密碼已變更"
       },
       "badges": {
         "me": "我"
+      },
+      "roles": {
+        "employee": "員工",
+        "manager": "管理者",
+        "superadmin": "超級管理者"
       },
       "form": {
         "username": "帳號",
@@ -429,23 +434,23 @@
         "deleteTitle": "刪除使用者"
       },
       "validation": {
-        "required": "請填寫完整資訊",
+        "required": "請填寫所有必填欄位",
         "passwordRequired": "請輸入新密碼",
         "currentPasswordRequired": "請輸入目前密碼",
-        "usernameRequired": "請輸入帳號名稱"
+        "usernameRequired": "請輸入帳號"
       },
       "errors": {
-        "actionFailed": "操作失敗，請稍後再試",
-        "usernameNotSupported": "後端尚未提供修改帳號名稱功能"
+        "actionFailed": "操作失敗，請稍後再試。",
+        "usernameNotSupported": "目前還不能修改帳號"
       },
       "confirmDelete": "確定要刪除使用者 {{username}} 嗎？",
       "emptyState": "目前沒有使用者"
     },
     "serviceBell": {
-      "callService": "呼叫服務",
+      "callService": "呼叫服務員",
       "calling": "呼叫服務員中...",
       "called": "已呼叫服務員！",
-      "callFailed": "呼叫失敗，請重試",
+      "callFailed": "呼叫失敗，請再試一次。",
       "tableRequired": "請先掃描 QR Code"
     },
     "serviceCallNotification": {
@@ -493,8 +498,8 @@
       }
     },
     "themeToggle": {
-      "switchToDark": "切換深色模式",
-      "switchToLight": "切換淺色模式"
+      "switchToDark": "切換至深色模式",
+      "switchToLight": "切換至淺色模式"
     }
   }
 }
